@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,18 +44,18 @@
   <!-- Estilos Corporativos Personalizados -->
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="bg-gray-50 text-gray-900 antialiased flex flex-col min-h-screen selection:bg-red-700 selection:text-white">
+<body class="bg-gray-50 text-gray-900 antialiased flex flex-col min-h-screen overflow-x-hidden selection:bg-red-700 selection:text-white">
 
   <!-- ==========================================
        BARRA DE NAVEGACIÓN (GLASSMORPHISM)
   =========================================== -->
   <header class="navbar-glass sticky top-0 z-50 transition-all duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-20">
+      <div class="flex justify-between items-center h-16 sm:h-20 gap-2">
 
         <!-- Logotipo Oficial OVG Solutions -->
-        <a href="index.html" class="flex items-center group py-1" aria-label="Inicio - OVG Solutions">
-          <img src="assets/img/logo.png" alt="OVG Solutions: Estrategia de Negocios Internacionales" class="h-12 sm:h-14 md:h-16 w-auto object-contain transition duration-200 group-hover:opacity-95" />
+        <a href="index.html" class="flex items-center group py-1 min-w-0" aria-label="Inicio - OVG Solutions">
+          <img src="assets/img/logo.png" alt="OVG Solutions: Estrategia de Negocios Internacionales" class="h-10 sm:h-14 md:h-16 w-auto object-contain transition duration-200 group-hover:opacity-95" />
         </a>
 
         <!-- Enlaces Principales Desktop -->
@@ -70,7 +70,7 @@
         </nav>
 
         <!-- Botón Menú Móvil -->
-        <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-gray-700 hover:bg-gray-100 transition" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <button id="mobile-menu-btn" class="md:hidden shrink-0 w-11 h-11 flex items-center justify-center rounded-xl text-gray-700 hover:bg-gray-100 transition" aria-label="Abrir menú de navegación" aria-expanded="false">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -80,10 +80,10 @@
 
     <!-- Menú Desplegable Móvil -->
     <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-5 space-y-2 shadow-xl">
-      <a href="index.html" class="block px-3.5 py-2.5 rounded-xl bg-red-50 text-red-700 font-bold text-sm">Inicio</a>
-      <a href="organizacion.html" class="block px-3.5 py-2.5 rounded-xl text-gray-700 hover:bg-gray-50 font-medium text-sm">Nuestra Organización</a>
-      <a href="servicios-contacto.html" class="block px-3.5 py-2.5 rounded-xl text-gray-700 hover:bg-gray-50 font-medium text-sm">Servicios y Contacto</a>
-      <a href="servicios-contacto.html#presupuesto" class="block text-center mt-3 px-4 py-2.5 rounded-xl bg-red-700 text-white font-bold text-sm shadow">
+      <a href="index.html" class="flex items-center min-h-[48px] px-4 py-3.5 rounded-xl bg-red-50 text-red-700 font-bold text-base">Inicio</a>
+      <a href="organizacion.html" class="flex items-center min-h-[48px] px-4 py-3.5 rounded-xl text-gray-700 hover:bg-gray-50 font-medium text-base">Nuestra Organización</a>
+      <a href="servicios-contacto.html" class="flex items-center min-h-[48px] px-4 py-3.5 rounded-xl text-gray-700 hover:bg-gray-50 font-medium text-base">Servicios y Contacto</a>
+      <a href="servicios-contacto.html#presupuesto" class="flex items-center justify-center min-h-[48px] mt-3 px-4 py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-base shadow">
         Solicitar Presupuesto
       </a>
     </div>
@@ -106,7 +106,7 @@
             <span class="text-xs font-bold text-green-800 tracking-wide uppercase">Consultoría Estratégica Internacional • Desde 1985</span>
           </div>
 
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight leading-tight">
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-gray-900 tracking-tight leading-tight break-words">
             OVG Solutions: <span class="text-red-700">Estrategia de Negocios Internacionales</span>
           </h1>
 
@@ -161,13 +161,13 @@
               </div>
 
               <!-- Controles y Contador -->
-              <div class="flex items-center gap-2">
-                <span id="video-contador" class="text-xs font-mono text-gray-400 mr-1">1 / 11</span>
-                <button onclick="anteriorVideo()" class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition focus:outline-none" title="Entrevista anterior" aria-label="Entrevista anterior">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="video-contador" class="text-xs font-mono text-gray-300 mr-1">1 / 11</span>
+                <button onclick="anteriorVideo()" class="w-11 h-11 flex items-center justify-center rounded-xl bg-gray-800 hover:bg-gray-700 text-white transition focus:outline-none" title="Entrevista anterior" aria-label="Entrevista anterior">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
                 </button>
-                <button onclick="siguienteVideo()" class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition focus:outline-none" title="Siguiente entrevista" aria-label="Siguiente entrevista">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                <button onclick="siguienteVideo()" class="w-11 h-11 flex items-center justify-center rounded-xl bg-gray-800 hover:bg-gray-700 text-white transition focus:outline-none" title="Siguiente entrevista" aria-label="Siguiente entrevista">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                 </button>
               </div>
             </div>
@@ -180,19 +180,19 @@
             <!-- Información Dinámica del Video -->
             <div class="mt-4 pt-3 border-t border-gray-800">
               <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                <div class="space-y-1">
-                  <h2 id="video-titulo" class="text-sm sm:text-base font-bold text-white leading-snug">Cargando entrevista...</h2>
+                <div class="space-y-1 min-w-0">
+                  <h2 id="video-titulo" class="text-sm sm:text-base font-bold text-white leading-snug break-words">Cargando entrevista...</h2>
                   <p id="video-desc" class="text-xs text-gray-400 line-clamp-2 leading-relaxed"></p>
                 </div>
-                <a id="video-link-youtube" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-200 transition">
+                <a id="video-link-youtube" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-200 transition">
                   <span>YouTube</span>
                   <svg class="w-3.5 h-3.5 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
                 </a>
               </div>
 
-              <!-- Indicadores de Navegación del Carrusel -->
+              <!-- Indicadores de Navegación del Carrusel (ocultos en móvil para evitar desborde) -->
               <div class="flex flex-wrap items-center justify-between gap-2 mt-4">
-                <div id="video-indicadores" class="flex flex-wrap items-center gap-1.5"></div>
+                <div id="video-indicadores" class="hidden sm:flex flex-wrap items-center gap-1.5"></div>
                 <span class="text-[11px] text-gray-400 font-medium">Omar Valenti González en Televisión</span>
               </div>
             </div>
@@ -256,7 +256,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
       <!-- Unidad 1: OVG Solutions -->
-      <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm card-hover card-hover-red flex flex-col justify-between">
+      <div class="bg-white p-5 sm:p-8 rounded-3xl border border-gray-200 shadow-sm card-hover card-hover-red flex flex-col justify-between">
         <div>
           <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-700 flex items-center justify-center font-black text-lg border border-red-100 mb-6">
             01
@@ -276,7 +276,7 @@
       </div>
 
       <!-- Unidad 2: METODOGER Consultoría -->
-      <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm card-hover card-hover-green flex flex-col justify-between">
+      <div class="bg-white p-5 sm:p-8 rounded-3xl border border-gray-200 shadow-sm card-hover card-hover-green flex flex-col justify-between">
         <div>
           <div class="w-12 h-12 rounded-2xl bg-green-50 text-green-700 flex items-center justify-center font-black text-lg border border-green-100 mb-6">
             02
@@ -296,7 +296,7 @@
       </div>
 
       <!-- Unidad 3: CEDIE, A.C. -->
-      <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm card-hover flex flex-col justify-between">
+      <div class="bg-white p-5 sm:p-8 rounded-3xl border border-gray-200 shadow-sm card-hover flex flex-col justify-between">
         <div>
           <div class="w-12 h-12 rounded-2xl bg-gray-100 text-gray-900 flex items-center justify-center font-black text-lg border border-gray-200 mb-6">
             03
@@ -424,9 +424,9 @@
               <form class="boletin-form space-y-3">
                 <div>
                   <label for="newsletter-home-email" class="sr-only">Correo electrónico corporativo</label>
-                  <input id="newsletter-home-email" type="email" required placeholder="correo@empresa.com" class="w-full px-4 py-3.5 rounded-xl bg-gray-950 border border-gray-600 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-red-500 transition" />
+                  <input id="newsletter-home-email" type="email" required placeholder="correo@empresa.com" class="w-full min-h-[48px] px-4 py-3 rounded-xl bg-gray-950 border border-gray-600 text-base text-white placeholder-gray-400 focus:outline-none focus:border-red-500 transition" />
                 </div>
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-red-700 hover:bg-red-600 text-white text-sm font-extrabold shadow-lg hover:shadow-red-700/25 transition flex items-center justify-center gap-2">
+                <button type="submit" class="w-full min-h-[48px] py-3.5 rounded-xl bg-red-700 hover:bg-red-600 text-white text-sm font-extrabold shadow-lg hover:shadow-red-700/25 transition flex items-center justify-center gap-2">
                   <span>Suscribirme al Boletín</span>
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </button>
@@ -492,12 +492,14 @@
           </div>
           <div>
             <p class="font-bold text-gray-200">Oficina / PBX:</p>
-            <p>+58 212 693 75 36</p>
+            <a href="tel:+582126937536" class="inline-block py-1 hover:text-white transition">+58 212 693 75 36</a>
           </div>
           <div>
             <p class="font-bold text-gray-200">Móviles / WhatsApp:</p>
-            <p>+58 416 628 06 50</p>
-            <p>+58 412 280 06 50</p>
+            <div class="flex flex-col space-y-1.5 mt-1">
+              <a href="tel:+584166280650" class="inline-block py-1 hover:text-white transition">+58 416 628 06 50</a>
+              <a href="tel:+584122800650" class="inline-block py-1 hover:text-white transition">+58 412 280 06 50</a>
+            </div>
           </div>
         </div>
       </div>
@@ -505,14 +507,16 @@
       <!-- Columna 3: Canales Digitales -->
       <div class="space-y-3">
         <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Contacto Directo</h4>
-        <ul class="text-xs space-y-2 text-gray-400">
+        <ul class="text-xs space-y-3 text-gray-400">
           <li>
-            <strong class="text-gray-200">Correos Oficiales:</strong><br/>
-            <a href="mailto:metodogerintlbusiness2018@gmail.com" class="hover:text-white transition break-all">metodogerintlbusiness2018@gmail.com</a><br/>
-            <a href="mailto:metodogerconsultoria2022@gmail.com" class="hover:text-white transition break-all">metodogerconsultoria2022@gmail.com</a>
+            <strong class="text-gray-200">Correos Oficiales:</strong>
+            <div class="flex flex-col space-y-2 mt-1">
+              <a href="mailto:metodogerintlbusiness2018@gmail.com" class="inline-block py-1 hover:text-white transition break-all">metodogerintlbusiness2018@gmail.com</a>
+              <a href="mailto:metodogerconsultoria2022@gmail.com" class="inline-block py-1 hover:text-white transition break-all">metodogerconsultoria2022@gmail.com</a>
+            </div>
           </li>
-          <li class="pt-2">
-            <a href="https://www.linkedin.com/in/omar-valenti-gonzalez-4135361b" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 font-semibold">
+          <li class="pt-1">
+            <a href="https://www.linkedin.com/in/omar-valenti-gonzalez-4135361b" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1 text-blue-400 hover:text-blue-300 font-semibold">
               <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
               <span>Abrir Perfil Profesional en LinkedIn</span>
             </a>
@@ -526,9 +530,9 @@
         <p class="text-xs text-gray-400 leading-relaxed">
           Reciba análisis periódicos sobre competitividad internacional, empresa familiar y gestión estratégica PyME.
         </p>
-        <form class="boletin-form space-y-2">
-          <input type="email" required placeholder="correo@empresa.com" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-800 border border-gray-700 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-red-600 transition" />
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow transition">
+        <form class="boletin-form space-y-2.5">
+          <input type="email" required placeholder="correo@empresa.com" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl bg-gray-800 border border-gray-700 text-base text-white placeholder-gray-500 focus:outline-none focus:border-red-600 transition" />
+          <button type="submit" class="w-full min-h-[48px] py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow transition">
             Suscribirme al Boletín
           </button>
         </form>

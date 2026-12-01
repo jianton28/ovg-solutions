@@ -503,7 +503,10 @@ function renderizarTimeline() {
 
   nodes.forEach((node) => {
     const idx = parseInt(node.getAttribute("data-index"), 10);
-    node.addEventListener("click", () => seleccionarHito(idx));
+    node.addEventListener("click", () => {
+      seleccionarHito(idx);
+      node.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    });
     node.addEventListener("mouseenter", () => seleccionarHito(idx));
     node.addEventListener("focus", () => seleccionarHito(idx));
   });

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,18 +44,18 @@
   <!-- Estilos Corporativos Personalizados -->
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="bg-gray-50 text-gray-900 antialiased flex flex-col min-h-screen selection:bg-red-700 selection:text-white">
+<body class="bg-gray-50 text-gray-900 antialiased flex flex-col min-h-screen overflow-x-hidden selection:bg-red-700 selection:text-white">
 
   <!-- ==========================================
        BARRA DE NAVEGACIÓN (GLASSMORPHISM)
   =========================================== -->
   <header class="navbar-glass sticky top-0 z-50 transition-all duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-20">
+      <div class="flex justify-between items-center h-16 sm:h-20 gap-2">
 
         <!-- Logotipo Oficial OVG Solutions -->
-        <a href="index.html" class="flex items-center group py-1" aria-label="Inicio - OVG Solutions">
-          <img src="assets/img/logo.png" alt="OVG Solutions: Estrategia de Negocios Internacionales" class="h-12 sm:h-14 md:h-16 w-auto object-contain transition duration-200 group-hover:opacity-95" />
+        <a href="index.html" class="flex items-center group py-1 min-w-0" aria-label="Inicio - OVG Solutions">
+          <img src="assets/img/logo.png" alt="OVG Solutions: Estrategia de Negocios Internacionales" class="h-10 sm:h-14 md:h-16 w-auto object-contain transition duration-200 group-hover:opacity-95" />
         </a>
 
         <!-- Enlaces Desktop -->
@@ -70,7 +70,7 @@
         </nav>
 
         <!-- Botón Menú Móvil -->
-        <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-gray-700 hover:bg-gray-100 transition" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <button id="mobile-menu-btn" class="md:hidden shrink-0 w-11 h-11 flex items-center justify-center rounded-xl text-gray-700 hover:bg-gray-100 transition" aria-label="Abrir menú de navegación" aria-expanded="false">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -80,10 +80,10 @@
 
     <!-- Menú Desplegable Móvil -->
     <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-5 space-y-2 shadow-xl">
-      <a href="index.html" class="block px-3.5 py-2.5 rounded-xl text-gray-700 hover:bg-gray-50 font-medium text-sm">Inicio</a>
-      <a href="organizacion.html" class="block px-3.5 py-2.5 rounded-xl text-gray-700 hover:bg-gray-50 font-medium text-sm">Nuestra Organización</a>
-      <a href="servicios-contacto.html" class="block px-3.5 py-2.5 rounded-xl bg-red-50 text-red-700 font-bold text-sm">Servicios y Contacto</a>
-      <a href="#presupuesto" class="block text-center mt-3 px-4 py-2.5 rounded-xl bg-red-700 text-white font-bold text-sm shadow">
+      <a href="index.html" class="flex items-center min-h-[48px] px-4 py-3.5 rounded-xl text-gray-700 hover:bg-gray-50 font-medium text-base">Inicio</a>
+      <a href="organizacion.html" class="flex items-center min-h-[48px] px-4 py-3.5 rounded-xl text-gray-700 hover:bg-gray-50 font-medium text-base">Nuestra Organización</a>
+      <a href="servicios-contacto.html" class="flex items-center min-h-[48px] px-4 py-3.5 rounded-xl bg-red-50 text-red-700 font-bold text-base">Servicios y Contacto</a>
+      <a href="#presupuesto" class="flex items-center justify-center min-h-[48px] mt-3 px-4 py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-base shadow">
         Solicitar Presupuesto
       </a>
     </div>
@@ -99,7 +99,7 @@
         <span>/</span>
         <span class="text-gray-900 font-bold">Servicios y Contacto</span>
       </nav>
-      <h1 class="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">
+      <h1 class="text-2xl sm:text-4xl font-black text-gray-900 tracking-tight break-words">
         Servicios de Valor Agregado, Empresa Familiar y Contacto
       </h1>
       <p class="text-sm sm:text-base text-gray-600 mt-2 max-w-3xl">
@@ -126,7 +126,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
       <!-- Servicio 1: Exploración de Mercados y Negocios Internacionales -->
-      <div id="negocios-internacionales" class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm card-hover card-hover-red">
+      <div id="negocios-internacionales" class="bg-white p-5 sm:p-8 rounded-3xl border border-gray-200 shadow-sm card-hover card-hover-red">
         <div class="flex items-center gap-3 mb-5">
           <div class="w-11 h-11 rounded-xl bg-red-50 text-red-700 font-black text-sm flex items-center justify-center border border-red-100">01</div>
           <div>
@@ -159,7 +159,7 @@
       </div>
 
       <!-- Servicio 2: Desarrollo Empresarial, PyMEs y Talento Humano -->
-      <div id="desarrollo-empresarial" class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm card-hover card-hover-green">
+      <div id="desarrollo-empresarial" class="bg-white p-5 sm:p-8 rounded-3xl border border-gray-200 shadow-sm card-hover card-hover-green">
         <div class="flex items-center gap-3 mb-5">
           <div class="w-11 h-11 rounded-xl bg-green-50 text-green-700 font-black text-sm flex items-center justify-center border border-green-100">02</div>
           <div>
@@ -192,12 +192,12 @@
     <!-- ==========================================
          MÓDULO DESTACADO: EMPRESA FAMILIAR (3 EJES EXACTOS)
     =========================================== -->
-    <div id="empresa-familiar" class="bg-gradient-to-br from-green-950 via-green-900 to-green-950 text-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-green-800">
+    <div id="empresa-familiar" class="bg-gradient-to-br from-green-950 via-green-900 to-green-950 text-white rounded-3xl p-5 sm:p-12 shadow-2xl border border-green-800">
       <div class="max-w-3xl mb-10">
         <span class="px-3 py-1 rounded-full bg-green-800 text-green-200 text-xs font-extrabold uppercase tracking-wider border border-green-700">
           Especialidad Corporativa
         </span>
-        <h3 class="text-2xl sm:text-3xl font-black mt-3">
+        <h3 class="text-2xl sm:text-3xl font-black mt-3 break-words">
           Consultoría Gerencial en la Empresa Familiar (Actual y en Creación)
         </h3>
         <p class="text-xs sm:text-sm text-green-100 mt-2 leading-relaxed">
@@ -318,14 +318,14 @@
           </div>
 
           <!-- Botones tipo píldora -->
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Pilares de diferenciadores">
-            <button type="button" role="tab" aria-selected="true" data-dif="estrategia" class="dif-tab px-4 py-2 rounded-full text-xs font-bold bg-red-700 text-white border border-red-600 shadow-md transition">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full lg:w-auto" role="tablist" aria-label="Pilares de diferenciadores">
+            <button type="button" role="tab" aria-selected="true" data-dif="estrategia" class="dif-tab min-h-[48px] flex items-center justify-center text-center px-4 py-2.5 rounded-full text-xs font-bold bg-red-700 text-white border border-red-600 shadow-md transition">
               Estrategia y Competitividad (5)
             </button>
-            <button type="button" role="tab" aria-selected="false" data-dif="estructura" class="dif-tab px-4 py-2 rounded-full text-xs font-bold bg-gray-800 text-gray-300 border border-gray-700 hover:bg-gray-700 transition">
+            <button type="button" role="tab" aria-selected="false" data-dif="estructura" class="dif-tab min-h-[48px] flex items-center justify-center text-center px-4 py-2.5 rounded-full text-xs font-bold bg-gray-800 text-gray-300 border border-gray-700 hover:bg-gray-700 transition">
               Estructura y Procesos (5)
             </button>
-            <button type="button" role="tab" aria-selected="false" data-dif="talento" class="dif-tab px-4 py-2 rounded-full text-xs font-bold bg-gray-800 text-gray-300 border border-gray-700 hover:bg-gray-700 transition">
+            <button type="button" role="tab" aria-selected="false" data-dif="talento" class="dif-tab min-h-[48px] flex items-center justify-center text-center px-4 py-2.5 rounded-full text-xs font-bold bg-gray-800 text-gray-300 border border-gray-700 hover:bg-gray-700 transition">
               Talento, Clima y Liderazgo (4)
             </button>
           </div>
@@ -496,7 +496,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
         <!-- Canales Oficiales -->
-        <div class="lg:col-span-5 bg-gray-900 rounded-3xl p-8 text-white space-y-6 shadow-xl border border-gray-800">
+        <div class="lg:col-span-5 bg-gray-900 rounded-3xl p-5 sm:p-8 text-white space-y-6 shadow-xl border border-gray-800">
           <div>
             <span class="text-xs font-bold text-red-400 uppercase tracking-widest">Canales Vigentes</span>
             <h3 class="text-2xl font-black text-white mt-1">Contacto Directo</h3>
@@ -506,46 +506,50 @@
           <div class="space-y-4 text-xs text-gray-300">
             <div>
               <p class="font-bold text-white text-sm">Teléfonos Móviles / WhatsApp:</p>
-              <p class="mt-1">+58 416 628 06 50</p>
-              <p>+58 412 280 06 50</p>
+              <div class="flex flex-col space-y-2 mt-1.5">
+                <a href="tel:+584166280650" class="inline-block py-1 text-gray-200 hover:text-green-400 transition">+58 416 628 06 50</a>
+                <a href="tel:+584122800650" class="inline-block py-1 text-gray-200 hover:text-green-400 transition">+58 412 280 06 50</a>
+              </div>
             </div>
 
-            <div class="pt-2 border-t border-gray-800">
+            <div class="pt-3 border-t border-gray-800">
               <p class="font-bold text-white text-sm">Teléfono Oficina / PBX:</p>
-              <p class="mt-1">+58 212 693 75 36</p>
+              <a href="tel:+582126937536" class="inline-block py-1 mt-1.5 text-gray-200 hover:text-green-400 transition">+58 212 693 75 36</a>
             </div>
 
-            <div class="pt-2 border-t border-gray-800">
+            <div class="pt-3 border-t border-gray-800">
               <p class="font-bold text-white text-sm">Correos Oficiales:</p>
-              <p class="mt-1"><a href="mailto:metodogerintlbusiness2018@gmail.com" class="text-green-400 hover:underline break-all">metodogerintlbusiness2018@gmail.com</a></p>
-              <p class="mt-0.5"><a href="mailto:metodogerconsultoria2022@gmail.com" class="text-green-400 hover:underline break-all">metodogerconsultoria2022@gmail.com</a></p>
+              <div class="flex flex-col space-y-2 mt-1.5">
+                <a href="mailto:metodogerintlbusiness2018@gmail.com" class="inline-block py-1 text-green-400 hover:underline break-all">metodogerintlbusiness2018@gmail.com</a>
+                <a href="mailto:metodogerconsultoria2022@gmail.com" class="inline-block py-1 text-green-400 hover:underline break-all">metodogerconsultoria2022@gmail.com</a>
+              </div>
             </div>
 
-            <div class="pt-2 border-t border-gray-800">
+            <div class="pt-3 border-t border-gray-800">
               <p class="font-bold text-white text-sm">LinkedIn Oficial:</p>
-              <p class="mt-1">
-                <a href="https://www.linkedin.com/in/omar-valenti-gonzalez-4135361b" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 font-semibold underline break-all">
+              <p class="mt-1.5">
+                <a href="https://www.linkedin.com/in/omar-valenti-gonzalez-4135361b" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1 text-blue-400 hover:text-blue-300 font-semibold underline break-all">
                   <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                   <span>linkedin.com/in/omar-valenti-gonzalez-4135361b</span>
                 </a>
               </p>
             </div>
 
-            <div class="pt-2 border-t border-gray-800">
+            <div class="pt-3 border-t border-gray-800">
               <p class="font-bold text-white text-sm">Ubicación:</p>
               <p class="mt-1">Caracas, Venezuela.</p>
             </div>
           </div>
 
           <div class="pt-2">
-            <a href="https://wa.me/584122800650" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow transition">
+            <a href="https://wa.me/584122800650" target="_blank" rel="noopener noreferrer" class="w-full min-h-[48px] py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow transition">
               <span>Abrir WhatsApp Corporativo (+58 412 280 06 50)</span>
             </a>
           </div>
         </div>
 
         <!-- Formulario Funcional de Presupuesto -->
-        <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl border border-gray-200 shadow-sm">
+        <div class="lg:col-span-7 bg-white p-5 sm:p-10 rounded-3xl border border-gray-200 shadow-sm">
           <h3 class="text-2xl font-black text-gray-900">Formulario de Solicitud de Presupuesto</h3>
           <p class="text-xs text-gray-600 mt-1 mb-6">
             Al enviar, su solicitud se preparará automáticamente para ser despachada a nuestro WhatsApp corporativo (+58 412 280 06 50).
@@ -556,33 +560,33 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="nombre" class="block text-xs font-bold text-gray-700 uppercase mb-1">Nombre y Apellido *</label>
-                <input type="text" id="nombre" required placeholder="Nombre del solicitante" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:outline-none focus:border-red-700 transition" />
+                <input type="text" id="nombre" required placeholder="Nombre del solicitante" class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-gray-300 text-base focus:outline-none focus:border-red-700 transition" />
               </div>
               <div>
                 <label for="empresa" class="block text-xs font-bold text-gray-700 uppercase mb-1">Empresa / Organización</label>
-                <input type="text" id="empresa" placeholder="Nombre de su organización" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:outline-none focus:border-red-700 transition" />
+                <input type="text" id="empresa" placeholder="Nombre de su organización" class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-gray-300 text-base focus:outline-none focus:border-red-700 transition" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="email" class="block text-xs font-bold text-gray-700 uppercase mb-1">Correo Electrónico *</label>
-                <input type="email" id="email" required placeholder="correo@empresa.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:outline-none focus:border-red-700 transition" />
+                <input type="email" id="email" required placeholder="correo@empresa.com" class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-gray-300 text-base focus:outline-none focus:border-red-700 transition" />
               </div>
               <div>
                 <label for="telefono" class="block text-xs font-bold text-gray-700 uppercase mb-1">Teléfono Móvil / WhatsApp</label>
-                <input type="tel" id="telefono" placeholder="+58 412 280 06 50" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:outline-none focus:border-red-700 transition" />
+                <input type="tel" id="telefono" placeholder="+58 412 280 06 50" class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-gray-300 text-base focus:outline-none focus:border-red-700 transition" />
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="pais" class="block text-xs font-bold text-gray-700 uppercase mb-1">País / Ciudad</label>
-                <input type="text" id="pais" placeholder="Caracas, Venezuela" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:outline-none focus:border-red-700 transition" />
+                <input type="text" id="pais" placeholder="Caracas, Venezuela" class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-gray-300 text-base focus:outline-none focus:border-red-700 transition" />
               </div>
               <div>
                 <label for="area-servicio" class="block text-xs font-bold text-gray-700 uppercase mb-1">Área de Interés *</label>
-                <select id="area-servicio" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:outline-none focus:border-red-700 bg-white transition">
+                <select id="area-servicio" class="w-full min-h-[48px] px-4 py-2.5 rounded-xl border border-gray-300 text-base focus:outline-none focus:border-red-700 bg-white transition">
                   <option value="Exploración de Mercados y Negocios Internacionales">Exploración de Mercados y Negocios Internacionales</option>
                   <option value="Consultoría Gerencial en la Empresa Familiar y Sucesión">Empresa Familiar, Familygrama y Plan de Sucesión</option>
                   <option value="Desarrollo Empresarial, PyMEs y Talento Humano">Desarrollo Empresarial, PyMEs y Talento Humano</option>
@@ -594,10 +598,10 @@
 
             <div>
               <label for="mensaje" class="block text-xs font-bold text-gray-700 uppercase mb-1">Descripción del Requerimiento u Objetivos *</label>
-              <textarea id="mensaje" rows="4" required placeholder="Indique brevemente el sector de su empresa, situación actual u objetivos para coordinar la reunión inicial exploratoria..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-xs sm:text-sm focus:outline-none focus:border-red-700 transition"></textarea>
+              <textarea id="mensaje" rows="4" required placeholder="Indique brevemente el sector de su empresa, situación actual u objetivos para coordinar la reunión inicial exploratoria..." class="w-full px-4 py-3 rounded-xl border border-gray-300 text-base focus:outline-none focus:border-red-700 transition"></textarea>
             </div>
 
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+            <button type="submit" class="w-full min-h-[48px] py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
               <span>Enviar Solicitud de Presupuesto vía WhatsApp</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
@@ -633,26 +637,30 @@
           </div>
           <div>
             <p class="font-bold text-gray-200">Oficina / PBX:</p>
-            <p>+58 212 693 75 36</p>
+            <a href="tel:+582126937536" class="inline-block py-1 hover:text-white transition">+58 212 693 75 36</a>
           </div>
           <div>
             <p class="font-bold text-gray-200">Móviles / WhatsApp:</p>
-            <p>+58 416 628 06 50</p>
-            <p>+58 412 280 06 50</p>
+            <div class="flex flex-col space-y-1.5 mt-1">
+              <a href="tel:+584166280650" class="inline-block py-1 hover:text-white transition">+58 416 628 06 50</a>
+              <a href="tel:+584122800650" class="inline-block py-1 hover:text-white transition">+58 412 280 06 50</a>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="space-y-3">
         <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Contacto Directo</h4>
-        <ul class="text-xs space-y-2 text-gray-400">
+        <ul class="text-xs space-y-3 text-gray-400">
           <li>
-            <strong class="text-gray-200">Correos Oficiales:</strong><br/>
-            <a href="mailto:metodogerintlbusiness2018@gmail.com" class="hover:text-white transition break-all">metodogerintlbusiness2018@gmail.com</a><br/>
-            <a href="mailto:metodogerconsultoria2022@gmail.com" class="hover:text-white transition break-all">metodogerconsultoria2022@gmail.com</a>
+            <strong class="text-gray-200">Correos Oficiales:</strong>
+            <div class="flex flex-col space-y-2 mt-1">
+              <a href="mailto:metodogerintlbusiness2018@gmail.com" class="inline-block py-1 hover:text-white transition break-all">metodogerintlbusiness2018@gmail.com</a>
+              <a href="mailto:metodogerconsultoria2022@gmail.com" class="inline-block py-1 hover:text-white transition break-all">metodogerconsultoria2022@gmail.com</a>
+            </div>
           </li>
-          <li class="pt-2">
-            <a href="https://www.linkedin.com/in/omar-valenti-gonzalez-4135361b" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-300 font-semibold">
+          <li class="pt-1">
+            <a href="https://www.linkedin.com/in/omar-valenti-gonzalez-4135361b" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-1 text-blue-400 hover:text-blue-300 font-semibold">
               <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
               <span>Abrir Perfil Profesional en LinkedIn</span>
             </a>
@@ -665,9 +673,9 @@
         <p class="text-xs text-gray-400 leading-relaxed">
           Reciba análisis periódicos sobre competitividad internacional, empresa familiar y gestión estratégica PyME.
         </p>
-        <form class="boletin-form space-y-2">
-          <input type="email" required placeholder="correo@empresa.com" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-800 border border-gray-700 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-red-600 transition" />
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow transition">
+        <form class="boletin-form space-y-2.5">
+          <input type="email" required placeholder="correo@empresa.com" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl bg-gray-800 border border-gray-700 text-base text-white placeholder-gray-500 focus:outline-none focus:border-red-600 transition" />
+          <button type="submit" class="w-full min-h-[48px] py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow transition">
             Suscribirme al Boletín
           </button>
         </form>

@@ -180,6 +180,15 @@ body {
   border-radius: 9999px;
 }
 
+/* Hide native scrollbar for touch carousels */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
@@ -267,6 +276,15 @@ body {
 .slider-scroll-light::-webkit-scrollbar-thumb {
   background: linear-gradient(90deg, #B91C1C, #3F7D20);
   border-radius: 9999px;
+}
+
+/* Hide native scrollbar for touch carousels */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* Custom scrollbars */
