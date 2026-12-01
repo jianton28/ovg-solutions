@@ -319,93 +319,129 @@
   </section>
 
   <!-- ==========================================
-       EVENTOS, NOTICIAS Y NEWSLETTER
+       EVENTOS, NOTICIAS Y NEWSLETTER (DISEÑO EJECUTIVO)
   =========================================== -->
   <section id="eventos-noticias" class="py-14 sm:py-16 bg-white border-t border-gray-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="bg-gray-900 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl border border-gray-800 relative overflow-hidden">
+        <!-- Acentos visuales sutiles -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-red-700/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-green-700/15 blur-3xl pointer-events-none"></div>
 
-        <!-- Actualidad Corporativa -->
-        <div class="lg:col-span-7 space-y-6">
-          <div>
-            <span class="text-xs font-bold uppercase text-red-700 tracking-wider">Actualidad Corporativa</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-gray-900 mt-1">Eventos, Noticias y Agenda Ejecutiva</h2>
-            <p class="text-sm text-gray-600 mt-2">
-              Iniciativas, foros gerenciales, misiones de exploración comercial y programas de actualización directiva liderados por el Grupo OVG Solutions.
-            </p>
-          </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch relative z-10">
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <article class="p-6 rounded-2xl bg-gray-50 border border-gray-200 card-hover">
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[11px] font-bold uppercase border border-red-200 mb-2">
-                Medios y Análisis
-              </span>
-              <h3 class="text-base font-bold text-gray-900">Participación en Brújula Internacional</h3>
-              <p class="text-xs text-gray-600 mt-2 leading-relaxed">
-                Análisis sobre diplomacia comercial, apertura de mercados y oportunidades de cooperación empresarial internacional para el sector productivo.
-              </p>
-            </article>
-
-            <article class="p-6 rounded-2xl bg-gray-50 border border-gray-200 card-hover">
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-green-50 text-green-800 text-[11px] font-bold uppercase border border-green-200 mb-2">
-                Empresa Familiar
-              </span>
-              <h3 class="text-base font-bold text-gray-900">Protocolos Familiares y Sucesión Directiva</h3>
-              <p class="text-xs text-gray-600 mt-2 leading-relaxed">
-                Jornadas de diagnóstico confidencial mediante el esquema <em>familygrama</em> para asegurar la continuidad y perennidad de grupos familiares.
-              </p>
-            </article>
-
-            <article class="p-6 rounded-2xl bg-gray-50 border border-gray-200 card-hover">
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-200 text-gray-800 text-[11px] font-bold uppercase mb-2">
-                Emprendimiento & CEDIE
-              </span>
-              <h3 class="text-base font-bold text-gray-900">Tutoría para Start-Ups y PyMEs</h3>
-              <p class="text-xs text-gray-600 mt-2 leading-relaxed">
-                Programas de vinculación universidad-empresa, gerencia de proyectos de emprendimiento y fortalecimiento de comunidades productivas.
-              </p>
-            </article>
-
-            <article class="p-6 rounded-2xl bg-gray-50 border border-gray-200 card-hover">
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[11px] font-bold uppercase border border-red-200 mb-2">
-                Consultoría Online
-              </span>
-              <h3 class="text-base font-bold text-gray-900">Asesoría Internacional a Distancia</h3>
-              <p class="text-xs text-gray-600 mt-2 leading-relaxed">
-                Sesiones ejecutivas virtuales para juntas directivas y empresarios en América Latina, el Caribe, Europa y Norteamérica.
-              </p>
-            </article>
-          </div>
-        </div>
-
-        <!-- Suscripción a Boletines Ejecutivos -->
-        <div class="lg:col-span-5 bg-gray-900 rounded-3xl p-8 text-white shadow-xl border border-gray-800 space-y-5">
-          <span class="inline-block px-3 py-1 rounded-full bg-green-800 text-green-200 text-[11px] font-bold uppercase tracking-wider border border-green-700">
-            Newsletter Corporativo
-          </span>
-          <h3 class="text-2xl font-black text-white">Suscripción a Boletines Ejecutivos</h3>
-          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-            Reciba periódicamente análisis sobre estrategia de negocios internacionales, gobierno en empresa familiar, competitividad PyME y convocatorias a seminarios.
-          </p>
-
-          <form class="boletin-form space-y-3 pt-2">
+          <!-- Columna Izquierda: Actualidad y Medios (Feed Ejecutivo) -->
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
             <div>
-              <label for="newsletter-home-email" class="sr-only">Correo electrónico corporativo</label>
-              <input id="newsletter-home-email" type="email" required placeholder="correo@empresa.com" class="w-full px-4 py-3 rounded-xl bg-gray-800 border border-gray-700 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-red-600 transition" />
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-700/20 border border-red-600/40 text-red-300 text-[11px] font-bold uppercase tracking-widest mb-3">
+                <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                <span>Actualidad y Medios</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Eventos, Noticias y Agenda Ejecutiva</h2>
+              <p class="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
+                Participaciones recientes en televisión, foros internacionales, conferencias gerenciales y programas de actualización directiva del Grupo OVG Solutions.
+              </p>
             </div>
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-bold shadow transition">
-              Suscribirme al Boletín Ejecutivo
-            </button>
-          </form>
 
-          <div class="pt-4 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-400">
-            <span>Caracas, Venezuela</span>
-            <a href="servicios-contacto.html#presupuesto" class="text-green-400 hover:text-green-300 font-semibold transition">
-              Solicitar Consultoría →
-            </a>
+            <div class="space-y-3">
+              <article class="p-4 rounded-2xl bg-gray-800/80 border border-gray-700/80 hover:border-red-500/60 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md bg-red-700/30 text-red-300 text-[10px] font-extrabold uppercase tracking-wider border border-red-600/40">TV • Brújula Internacional</span>
+                    <span class="text-[11px] font-mono text-gray-400">Medios y Diplomacia</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-white">Oportunidades de Negocio Internacional y Alianzas</h3>
+                  <p class="text-xs text-gray-300 leading-relaxed">Análisis sobre diplomacia comercial, apertura de mercados y cooperación empresarial internacional.</p>
+                </div>
+                <a href="#hero-video-frame" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gray-900 hover:bg-red-700 text-xs font-bold text-gray-200 hover:text-white border border-gray-700 transition">
+                  <span>Ver Video</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+              </article>
+
+              <article class="p-4 rounded-2xl bg-gray-800/80 border border-gray-700/80 hover:border-green-500/60 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md bg-green-700/30 text-green-300 text-[10px] font-extrabold uppercase tracking-wider border border-green-600/40">Empresa Familiar</span>
+                    <span class="text-[11px] font-mono text-gray-400">Gobierno y Sucesión</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-white">Protocolos Familiares y Esquema Familygrama</h3>
+                  <p class="text-xs text-gray-300 leading-relaxed">Jornadas de diagnóstico confidencial y diseño de planes de continuidad generacional.</p>
+                </div>
+                <a href="servicios-contacto.html#empresa-familiar" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gray-900 hover:bg-green-700 text-xs font-bold text-gray-200 hover:text-white border border-gray-700 transition">
+                  <span>Explorar</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </a>
+              </article>
+
+              <article class="p-4 rounded-2xl bg-gray-800/80 border border-gray-700/80 hover:border-red-500/60 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md bg-gray-700 text-gray-200 text-[10px] font-extrabold uppercase tracking-wider border border-gray-600">Foro Gerencial • CEDIE</span>
+                    <span class="text-[11px] font-mono text-gray-400">PyMEs & Start-Ups</span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-white">Vinculación Universidad-Empresa y Consultoría Online</h3>
+                  <p class="text-xs text-gray-300 leading-relaxed">Sesiones ejecutivas a distancia y tutoría estratégica para América Latina, Caribe, Europa y EE.UU.</p>
+                </div>
+                <a href="servicios-contacto.html#presupuesto" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gray-900 hover:bg-red-700 text-xs font-bold text-gray-200 hover:text-white border border-gray-700 transition">
+                  <span>Agendar</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </a>
+              </article>
+            </div>
           </div>
-        </div>
 
+          <!-- Columna Derecha: Suscripción a Boletín Ejecutivo -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-gray-800 via-gray-800 to-gray-900 rounded-2xl p-6 sm:p-8 border border-gray-700 shadow-xl flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-red-700/20 border border-red-600/40 text-red-400 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-green-700/30 text-green-300 text-[11px] font-bold uppercase tracking-wider border border-green-600/40">
+                  Newsletter Ejecutivo
+                </span>
+              </div>
+
+              <h3 class="text-2xl font-black text-white leading-tight">Suscripción a Boletines Ejecutivos</h3>
+              <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Reciba directamente en su correo análisis estratégicos sobre negocios internacionales, gobierno en empresa familiar, competitividad PyME y convocatorias a foros gerenciales.
+              </p>
+
+              <ul class="space-y-2 text-xs text-gray-300 pt-1">
+                <li class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-green-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                  <span>Informes de tendencias en mercados globales y cooperación</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-green-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                  <span>Guías prácticas para empresa familiar y sucesión</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="space-y-4">
+              <form class="boletin-form space-y-3">
+                <div>
+                  <label for="newsletter-home-email" class="sr-only">Correo electrónico corporativo</label>
+                  <input id="newsletter-home-email" type="email" required placeholder="correo@empresa.com" class="w-full px-4 py-3.5 rounded-xl bg-gray-950 border border-gray-600 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-red-500 transition" />
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-red-700 hover:bg-red-600 text-white text-sm font-extrabold shadow-lg hover:shadow-red-700/25 transition flex items-center justify-center gap-2">
+                  <span>Suscribirme al Boletín</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+              </form>
+
+              <div class="pt-3 border-t border-gray-700/80 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-400">
+                <span>Caracas, Venezuela</span>
+                <a href="servicios-contacto.html#presupuesto" class="text-green-400 hover:text-green-300 font-semibold transition">
+                  Solicitar Consultoría →
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
   </section>

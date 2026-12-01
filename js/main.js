@@ -241,8 +241,10 @@ document.addEventListener("DOMContentLoaded", () => {
   iniciarMenuMovil();
   iniciarCarruselVideos();
   iniciarContadores();
+  iniciarSliderValores();
   renderizarTimeline();
   iniciarFiltrosAlianzas();
+  iniciarTabsDiferenciadores();
   iniciarFiltrosCasos();
   iniciarFormularioPresupuesto();
   iniciarBoletin();
@@ -373,58 +375,174 @@ function iniciarContadores() {
   contadores.forEach((c) => observer.observe(c));
 }
 
-// Renderizado de Línea de Tiempo en organizacion.html
+// Slider Horizontal de los 10 Valores Corporativos (organizacion.html)
+function iniciarSliderValores() {
+  const slider = document.getElementById("valores-slider");
+  const prevBtn = document.getElementById("valores-prev");
+  const nextBtn = document.getElementById("valores-next");
+  if (!slider || !prevBtn || !nextBtn) return;
+
+  const paso = 300;
+  prevBtn.addEventListener("click", () => {
+    slider.scrollBy({ left: -paso, behavior: "smooth" });
+  });
+  nextBtn.addEventListener("click", () => {
+    slider.scrollBy({ left: paso, behavior: "smooth" });
+  });
+}
+
+// Renderizado de Línea de Tiempo Horizontal Interactiva (organizacion.html)
 function renderizarTimeline() {
   const container = document.getElementById("timeline-container");
   if (!container) return;
 
-  container.innerHTML = hitosTrayectoria.map((hito, index) => {
-    const esPar = index % 2 === 0;
-    return `
-      <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between mb-10 group">
-        <!-- Contenido Izquierdo (Desktop) -->
-        <div class="hidden md:block md:w-5/12 ${esPar ? 'text-right pr-8' : 'order-3 text-left pl-8'}">
-          <span class="inline-flex items-center px-3 py-1 text-xs font-bold tracking-wider uppercase rounded-full ${
-            esPar ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-green-50 text-green-800 border border-green-200'
-          } mb-2">
-            ${hito.periodo}
-          </span>
-          <h3 class="text-base font-bold text-gray-900 group-hover:text-red-700 transition">${hito.titulo}</h3>
-          <p class="text-xs font-semibold text-gray-500 mt-1">${hito.instituciones}</p>
-          <p class="text-xs text-gray-600 mt-2 leading-relaxed">${hito.detalle}</p>
-        </div>
+  const titulosCortos = [
+    "Investigación Reino Unido",
+    "Catálogo y Sistema SICOA",
+    "Registro METODOGER",
+    "Doctorado y Multilaterales",
+    "Exportación, Japón e India",
+    "Corea, BuyUSA, CEDIE y SBA",
+    "Grupo OVG Solutions"
+  ];
 
-        <!-- Nodo Central Conector -->
-        <div class="z-10 flex items-center justify-center w-10 h-10 rounded-full bg-white border-4 ${
-          esPar ? 'border-red-700' : 'border-green-700'
-        } shadow-md md:order-2 ml-0 md:mx-auto shrink-0 group-hover:scale-110 transition duration-300">
-          <span class="w-2.5 h-2.5 rounded-full ${esPar ? 'bg-red-700' : 'bg-green-700'}"></span>
-        </div>
+  container.innerHTML = `
+    <!-- Barra Superior Deslizable con Línea Bicromática -->
+    <div class="relative overflow-x-auto pb-4 slider-scroll-light">
+      <div class="relative min-w-[760px] px-4 pt-3 pb-2">
+        <!-- Línea Conectora Horizontal Bicromática -->
+        <div class="absolute top-7 left-10 right-10 h-1 rounded-full bg-gradient-to-r from-red-700 via-gray-300 to-green-700"></div>
 
-        <!-- Contenido Derecho / Mobile -->
-        <div class="w-full md:w-5/12 pl-12 md:pl-0 -mt-8 md:mt-0 ${esPar ? 'md:order-3 md:pl-8' : 'md:order-1 md:pr-8 md:text-right'}">
-          <!-- Vista Móvil -->
-          <div class="md:hidden bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
-            <span class="inline-block px-3 py-1 text-xs font-bold tracking-wider uppercase rounded-full bg-red-50 text-red-700 border border-red-200 mb-2">
-              ${hito.periodo}
-            </span>
-            <h3 class="text-base font-bold text-gray-900">${hito.titulo}</h3>
-            <p class="text-xs font-semibold text-gray-500 mt-1">${hito.instituciones}</p>
-            <p class="text-xs text-gray-600 mt-2 leading-relaxed">${hito.detalle}</p>
-          </div>
-
-          <!-- Tarjeta de Respaldo Desktop -->
-          <div class="hidden md:block p-4 rounded-xl bg-white border border-gray-100 shadow-sm group-hover:border-gray-200 transition">
-            <div class="flex items-center ${esPar ? 'justify-start' : 'justify-end'} gap-2">
-              <span class="w-2 h-2 rounded-full ${esPar ? 'bg-green-600' : 'bg-red-600'}"></span>
-              <p class="text-xs font-bold text-gray-700 uppercase tracking-wide">Etapa Institucional</p>
-            </div>
-            <p class="text-xs text-gray-500 mt-1">Evolución documentada de nuestra metodología gerencial y proyección internacional.</p>
-          </div>
+        <div class="relative z-10 grid grid-cols-7 gap-2">
+          ${hitosTrayectoria.map((hito, index) => `
+            <button type="button"
+              class="timeline-node group flex flex-col items-center text-center focus:outline-none cursor-pointer px-1"
+              data-index="${index}"
+              aria-pressed="${index === 0 ? 'true' : 'false'}">
+              <span class="timeline-dot w-8 h-8 rounded-full flex items-center justify-center border-4 transition-all duration-200 shadow-sm ${
+                index === 0
+                  ? 'bg-red-700 border-red-200 scale-110 ring-4 ring-red-100'
+                  : 'bg-white border-gray-300 group-hover:border-red-600'
+              }">
+                <span class="timeline-dot-inner w-2 h-2 rounded-full ${
+                  index === 0 ? 'bg-white' : 'bg-gray-400 group-hover:bg-red-700'
+                }"></span>
+              </span>
+              <span class="timeline-period mt-2.5 text-[11px] font-extrabold tracking-wide uppercase transition-colors ${
+                index === 0 ? 'text-red-700' : 'text-gray-600 group-hover:text-red-700'
+              }">
+                ${hito.periodo}
+              </span>
+              <span class="mt-0.5 text-[11px] font-semibold text-gray-800 leading-tight line-clamp-2">
+                ${titulosCortos[index] || hito.titulo}
+              </span>
+            </button>
+          `).join("")}
         </div>
       </div>
+    </div>
+
+    <!-- Panel de Detalle Inferior -->
+    <div id="timeline-detail" class="mt-6 p-6 sm:p-8 rounded-2xl bg-gray-900 text-white border border-gray-800 shadow-xl fade-in">
+      <!-- Renderizado dinámico -->
+    </div>
+  `;
+
+  const detailEl = document.getElementById("timeline-detail");
+  const nodes = container.querySelectorAll(".timeline-node");
+
+  function seleccionarHito(idx) {
+    const hito = hitosTrayectoria[idx];
+    if (!hito || !detailEl) return;
+
+    nodes.forEach((node, i) => {
+      const activo = i === idx;
+      const dot = node.querySelector(".timeline-dot");
+      const dotInner = node.querySelector(".timeline-dot-inner");
+      const period = node.querySelector(".timeline-period");
+      node.setAttribute("aria-pressed", activo ? "true" : "false");
+
+      if (dot) {
+        dot.className = `timeline-dot w-8 h-8 rounded-full flex items-center justify-center border-4 transition-all duration-200 shadow-sm ${
+          activo
+            ? (i % 2 === 0 ? 'bg-red-700 border-red-200 scale-110 ring-4 ring-red-100' : 'bg-green-700 border-green-200 scale-110 ring-4 ring-green-100')
+            : 'bg-white border-gray-300 group-hover:border-red-600'
+        }`;
+      }
+      if (dotInner) {
+        dotInner.className = `timeline-dot-inner w-2 h-2 rounded-full ${
+          activo ? 'bg-white' : 'bg-gray-400 group-hover:bg-red-700'
+        }`;
+      }
+      if (period) {
+        period.className = `timeline-period mt-2.5 text-[11px] font-extrabold tracking-wide uppercase transition-colors ${
+          activo ? (i % 2 === 0 ? 'text-red-700' : 'text-green-700') : 'text-gray-600 group-hover:text-red-700'
+        }`;
+      }
+    });
+
+    detailEl.classList.remove("fade-in");
+    void detailEl.offsetWidth;
+    detailEl.classList.add("fade-in");
+
+    detailEl.innerHTML = `
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-800">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${
+            idx % 2 === 0 ? 'bg-red-700/30 text-red-300 border border-red-600/40' : 'bg-green-700/30 text-green-300 border border-green-600/40'
+          }">
+            ${hito.periodo}
+          </span>
+          <h4 class="text-lg sm:text-xl font-black text-white mt-2">${hito.titulo}</h4>
+        </div>
+        <span class="text-xs font-semibold text-green-400 shrink-0">${hito.instituciones}</span>
+      </div>
+      <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mt-4">${hito.detalle}</p>
     `;
-  }).join("");
+  }
+
+  nodes.forEach((node) => {
+    const idx = parseInt(node.getAttribute("data-index"), 10);
+    node.addEventListener("click", () => seleccionarHito(idx));
+    node.addEventListener("mouseenter", () => seleccionarHito(idx));
+    node.addEventListener("focus", () => seleccionarHito(idx));
+  });
+
+  seleccionarHito(0);
+}
+
+// Pestañas Interactivas para los 14 Diferenciadores (servicios-contacto.html)
+function iniciarTabsDiferenciadores() {
+  const tabs = document.querySelectorAll(".dif-tab");
+  const panels = document.querySelectorAll(".dif-panel");
+  if (!tabs.length || !panels.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-dif");
+
+      tabs.forEach((t) => {
+        t.classList.remove("bg-red-700", "text-white", "shadow-md", "border-red-600");
+        t.classList.add("bg-gray-800", "text-gray-300", "border-gray-700", "hover:bg-gray-700");
+        t.setAttribute("aria-selected", "false");
+      });
+
+      tab.classList.remove("bg-gray-800", "text-gray-300", "border-gray-700", "hover:bg-gray-700");
+      tab.classList.add("bg-red-700", "text-white", "shadow-md", "border-red-600");
+      tab.setAttribute("aria-selected", "true");
+
+      panels.forEach((panel) => {
+        if (panel.getAttribute("data-dif-panel") === target) {
+          panel.classList.remove("hidden");
+          panel.classList.remove("fade-in");
+          void panel.offsetWidth;
+          panel.classList.add("fade-in");
+        } else {
+          panel.classList.add("hidden");
+        }
+      });
+    });
+  });
 }
 
 // Filtros y Renderizado de Conexiones de Conocimientos y Cooperación (organizacion.html)

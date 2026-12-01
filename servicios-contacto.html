@@ -306,72 +306,96 @@
         </div>
       </div>
 
-      <!-- Los 14 Diferenciadores Clave -->
-      <div class="bg-gray-900 text-white rounded-3xl p-8 sm:p-10 border border-gray-800 shadow-xl">
-        <div class="max-w-3xl mb-8">
-          <span class="text-xs font-bold uppercase text-green-400 tracking-wider">Propuesta Diferenciadora</span>
-          <h3 class="text-2xl sm:text-3xl font-black mt-1">¿Por Qué Contratar Nuestros Servicios?</h3>
-          <p class="text-xs sm:text-sm text-gray-300 mt-2">
-            Catorce razones estratégicas por las cuales directivos y organizaciones confían en nuestra firma:
-          </p>
+      <!-- Los 14 Diferenciadores Clave (Pestañas Interactivas por Pilar Estratégico) -->
+      <div class="bg-gray-900 text-white rounded-3xl p-6 sm:p-10 border border-gray-800 shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase text-green-400 tracking-wider">Propuesta Diferenciadora</span>
+            <h3 class="text-2xl sm:text-3xl font-black mt-1">¿Por Qué Contratar Nuestros Servicios?</h3>
+            <p class="text-xs sm:text-sm text-gray-300 mt-2">
+              Catorce razones estratégicas organizadas en tres pilares clave para una lectura ágil:
+            </p>
+          </div>
+
+          <!-- Botones tipo píldora -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Pilares de diferenciadores">
+            <button type="button" role="tab" aria-selected="true" data-dif="estrategia" class="dif-tab px-4 py-2 rounded-full text-xs font-bold bg-red-700 text-white border border-red-600 shadow-md transition">
+              Estrategia y Competitividad (5)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-dif="estructura" class="dif-tab px-4 py-2 rounded-full text-xs font-bold bg-gray-800 text-gray-300 border border-gray-700 hover:bg-gray-700 transition">
+              Estructura y Procesos (5)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-dif="talento" class="dif-tab px-4 py-2 rounded-full text-xs font-bold bg-gray-800 text-gray-300 border border-gray-700 hover:bg-gray-700 transition">
+              Talento, Clima y Liderazgo (4)
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm text-gray-200">
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
+        <!-- Panel 1: Estrategia y Competitividad -->
+        <div data-dif-panel="estrategia" class="dif-panel grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm text-gray-200 fade-in">
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700">
             <span class="font-black text-red-400">01</span>
             <span>Visión y sentido estratégico integral del negocio.</span>
           </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
-            <span class="font-black text-red-400">02</span>
-            <span>Resolución de problemas humanos, gerenciales y operativos que afectan el desempeño.</span>
-          </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700">
             <span class="font-black text-green-400">03</span>
             <span>Identificación y aprovechamiento de nuevas oportunidades de mercado.</span>
           </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
-            <span class="font-black text-green-400">04</span>
-            <span>Fortalecimiento del comportamiento organizacional y del clima laboral.</span>
-          </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700">
             <span class="font-black text-red-400">05</span>
             <span>Análisis de cómo los factores internos y externos impactan la competitividad.</span>
           </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
-            <span class="font-black text-red-400">06</span>
-            <span>Capacidad para afrontar el crecimiento y desarrollo acelerado de la estructura empresarial.</span>
-          </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
-            <span class="font-black text-green-400">07</span>
-            <span>Comprensión profunda de los procesos externos e internos hacia la empresa.</span>
-          </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
-            <span class="font-black text-green-400">08</span>
-            <span>Atención de debilidades que no han sido correctamente analizadas en función de logros realizables.</span>
-          </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
-            <span class="font-black text-red-400">09</span>
-            <span>Guía experta para afrontar el cambio estratégico y organizacional en todas sus fases.</span>
-          </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
-            <span class="font-black text-red-400">10</span>
-            <span>Mejora de la comunicación humana y las relaciones interpersonales en la organización.</span>
-          </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
-            <span class="font-black text-green-400">11</span>
-            <span>Superación de debilidades en la motivación humana para alcanzar objetivos y planes.</span>
-          </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700">
             <span class="font-black text-green-400">12</span>
             <span>Búsqueda de oportunidades internacionales sin descuidar el mercado nacional.</span>
           </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700 md:col-span-2 lg:col-span-2">
             <span class="font-black text-red-400">13</span>
             <span>Impulso a acciones concretas de creación de valor sostenible.</span>
           </div>
-          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-gray-800/80 border border-gray-700">
+        </div>
+
+        <!-- Panel 2: Estructura y Procesos -->
+        <div data-dif-panel="estructura" class="dif-panel hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm text-gray-200">
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700">
+            <span class="font-black text-red-400">06</span>
+            <span>Capacidad para afrontar el crecimiento y desarrollo acelerado de la estructura empresarial.</span>
+          </div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700">
+            <span class="font-black text-green-400">07</span>
+            <span>Comprensión profunda de los procesos externos e internos hacia la empresa.</span>
+          </div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700">
+            <span class="font-black text-green-400">08</span>
+            <span>Atención de debilidades que no han sido correctamente analizadas en función de logros realizables.</span>
+          </div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700">
+            <span class="font-black text-red-400">09</span>
+            <span>Guía experta para afrontar el cambio estratégico y organizacional en todas sus fases.</span>
+          </div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700 md:col-span-2 lg:col-span-2">
             <span class="font-black text-red-400">14</span>
             <span>Implementación de nuevas formas de organizar, diseñar y gerenciar la estructura empresarial.</span>
+          </div>
+        </div>
+
+        <!-- Panel 3: Talento, Clima y Liderazgo -->
+        <div data-dif-panel="talento" class="dif-panel hidden grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-gray-200">
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700">
+            <span class="font-black text-red-400">02</span>
+            <span>Resolución de problemas humanos, gerenciales y operativos que afectan el desempeño.</span>
+          </div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700">
+            <span class="font-black text-green-400">04</span>
+            <span>Fortalecimiento del comportamiento organizacional y del clima laboral.</span>
+          </div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700">
+            <span class="font-black text-red-400">10</span>
+            <span>Mejora de la comunicación humana y las relaciones interpersonales en la organización.</span>
+          </div>
+          <div class="flex items-start gap-3 p-4 rounded-2xl bg-gray-800/80 border border-gray-700">
+            <span class="font-black text-green-400">11</span>
+            <span>Superación de debilidades en la motivación humana para alcanzar objetivos y planes.</span>
           </div>
         </div>
       </div>

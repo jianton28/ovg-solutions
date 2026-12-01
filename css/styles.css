@@ -147,6 +147,39 @@ body {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
 }
 
+/* Horizontal Slider Scrollbar (Valores y Timeline Horizontal) */
+.slider-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(185, 28, 28, 0.6) rgba(255, 255, 255, 0.08);
+}
+.slider-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.slider-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+}
+.slider-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #B91C1C, #3F7D20);
+  border-radius: 9999px;
+}
+
+.slider-scroll-light {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(185, 28, 28, 0.45) #E5E7EB;
+}
+.slider-scroll-light::-webkit-scrollbar {
+  height: 6px;
+}
+.slider-scroll-light::-webkit-scrollbar-track {
+  background: #F3F4F6;
+  border-radius: 9999px;
+}
+.slider-scroll-light::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #B91C1C, #3F7D20);
+  border-radius: 9999px;
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
@@ -201,6 +234,39 @@ body {
 /* Toast Notification */
 #toast-notification {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+/* Horizontal Slider Scrollbar (Valores y Timeline Horizontal) */
+.slider-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(185, 28, 28, 0.6) rgba(255, 255, 255, 0.08);
+}
+.slider-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.slider-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+}
+.slider-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #B91C1C, #3F7D20);
+  border-radius: 9999px;
+}
+
+.slider-scroll-light {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(185, 28, 28, 0.45) #E5E7EB;
+}
+.slider-scroll-light::-webkit-scrollbar {
+  height: 6px;
+}
+.slider-scroll-light::-webkit-scrollbar-track {
+  background: #F3F4F6;
+  border-radius: 9999px;
+}
+.slider-scroll-light::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #B91C1C, #3F7D20);
+  border-radius: 9999px;
 }
 
 /* Custom scrollbars */
