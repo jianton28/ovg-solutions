@@ -3,36 +3,85 @@
  * JavaScript Vanilla Corporativo
  */
 
-// 1. Base de datos de entrevistas en TV y conferencias (Hero Section)
+// 1. Base de datos de entrevistas en TV y conferencias (Hero Section - 11 videos)
 // Video principal: Brújula Internacional (f6AchS7QvgU)
 const entrevistasOVG = [
   {
     id: "f6AchS7QvgU",
-    titulo: "Oportunidades de Negocio Internacional en Venezuela",
+    titulo: "Oportunidades de Negocio Internacional en Venezuela | Brújula Internacional",
     programa: "Brújula Internacional",
-    canal: "Globovisión",
-    descripcion: "Perspectivas de diplomacia comercial, articulación con embajadas y cámaras binacionales, y superación de barreras para la exportación e inversión."
+    canal: "YouTube",
+    descripcion: "Análisis sobre diplomacia comercial, articulación con embajadas y cámaras binacionales, y oportunidades para la exportación e inversión."
+  },
+  {
+    id: "yxrAl8xZpkA",
+    titulo: "Entrevista TV • Análisis Gerencial e Internacional",
+    programa: "Entrevista TV",
+    canal: "YouTube",
+    descripcion: "Perspectivas gerenciales sobre estrategia de negocios internacionales, PyMEs y competitividad empresarial."
+  },
+  {
+    id: "NhAzlgwM6no",
+    titulo: "Entrevista TV • Análisis Gerencial e Internacional",
+    programa: "Entrevista TV",
+    canal: "YouTube",
+    descripcion: "Reflexiones sobre desarrollo organizacional, talento humano y fortalecimiento del sector productivo."
+  },
+  {
+    id: "28wFThml4YY",
+    titulo: "Entrevista TV • Análisis Gerencial e Internacional",
+    programa: "Entrevista TV",
+    canal: "YouTube",
+    descripcion: "Visión estratégica sobre emprendimiento, empresa familiar y gestión de proyectos de alto impacto."
+  },
+  {
+    id: "CWJuwLjTtlo",
+    titulo: "Entrevista TV • Análisis Gerencial e Internacional",
+    programa: "Entrevista TV",
+    canal: "YouTube",
+    descripcion: "Claves para la cooperación empresarial internacional y la apertura de nuevos mercados."
+  },
+  {
+    id: "bCvsi7evB-s",
+    titulo: "Entrevista TV • Análisis Gerencial e Internacional",
+    programa: "Entrevista TV",
+    canal: "YouTube",
+    descripcion: "Aportes sobre gerencia moderna, liderazgo ejecutivo y desarrollo empresarial sustentable."
+  },
+  {
+    id: "Q8zU8pYf_xY",
+    titulo: "Entrevista TV • Análisis Gerencial e Internacional",
+    programa: "Entrevista TV",
+    canal: "YouTube",
+    descripcion: "Estrategias para PyMEs y organizaciones institucionales en entornos de cambio y globalización."
+  },
+  {
+    id: "QWQvxd_wydQ",
+    titulo: "Entrevista TV • Análisis Gerencial e Internacional",
+    programa: "Entrevista TV",
+    canal: "YouTube",
+    descripcion: "Análisis de oportunidades comerciales, alianzas estratégicas y desarrollo de capacidades directivas."
   },
   {
     id: "4pZmR2lirYE",
-    titulo: "Estrategia de Negocios Internacionales y Competitividad",
-    programa: "Entrevista Especial TV",
-    canal: "Televisión Nacional",
-    descripcion: "Análisis gerencial sobre apertura de mercados globales, inserción competitiva de empresas y estructuración de alianzas estratégicas internacionales."
+    titulo: "Entrevista TV • Análisis Gerencial e Internacional",
+    programa: "Entrevista TV",
+    canal: "YouTube",
+    descripcion: "Análisis gerencial sobre apertura de mercados globales, inserción competitiva y alianzas estratégicas."
   },
   {
     id: "dbDovZD7Jjg",
-    titulo: "Cooperación Empresarial y Desarrollo Sustentable",
-    programa: "Foro Gerencial",
-    canal: "Economía y Negocios",
-    descripcion: "Claves metodológicas para la conformación de joint ventures, transferencia tecnológica y fortalecimiento del tejido PyME frente a entornos cambiantes."
+    titulo: "Entrevista TV • Análisis Gerencial e Internacional",
+    programa: "Entrevista TV",
+    canal: "YouTube",
+    descripcion: "Claves metodológicas para la cooperación empresarial, transferencia tecnológica y fortalecimiento PyME."
   },
   {
     id: "UHqKzPdFrHc",
-    titulo: "Alianzas de Cooperación Empresarial e Impacto Organizacional",
-    programa: "Aparición en Televisión",
-    canal: "Especial Gerencia",
-    descripcion: "El rol protagónico del capital humano, el desarrollo gerencial y la investigación-acción aplicada en la modernización de los sectores productivos."
+    titulo: "Entrevista TV • Análisis Gerencial e Internacional",
+    programa: "Entrevista TV",
+    canal: "YouTube",
+    descripcion: "El rol del capital humano, el desarrollo gerencial y la investigación aplicada en los sectores productivos."
   }
 ];
 
@@ -220,7 +269,7 @@ function iniciarMenuMovil() {
   });
 }
 
-// Carrusel interactivo de Entrevistas TV en YouTube
+// Carrusel interactivo de Entrevistas TV en YouTube (11 videos con títulos dinámicos vía noembed)
 function iniciarCarruselVideos() {
   const iframe = document.getElementById("hero-video-frame");
   if (!iframe) return;
@@ -231,6 +280,27 @@ function iniciarCarruselVideos() {
   const indicadoresEl = document.getElementById("video-indicadores");
   const contadorEl = document.getElementById("video-contador");
   const linkYoutube = document.getElementById("video-link-youtube");
+
+  // Precargar títulos reales desde noembed.com
+  entrevistasOVG.forEach((item, idx) => {
+    fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${item.id}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.title) {
+          item.titulo = data.title;
+          if (data.author_name && idx !== 0) {
+            item.canal = data.author_name;
+          }
+          if (videoActual === idx) {
+            if (tituloEl) tituloEl.textContent = item.titulo;
+            if (programaEl) programaEl.textContent = `${item.programa} • ${item.canal}`;
+          }
+        }
+      })
+      .catch(() => {
+        // Mantiene el título fallback elegante si noembed no responde
+      });
+  });
 
   function actualizarSlide(index) {
     videoActual = (index + entrevistasOVG.length) % entrevistasOVG.length;
@@ -250,10 +320,10 @@ function iniciarCarruselVideos() {
     if (indicadoresEl) {
       indicadoresEl.innerHTML = entrevistasOVG
         .map((_, idx) => `
-          <button onclick="cambiarVideo(${idx})" aria-label="Ver video ${idx + 1}"
+          <button onclick="cambiarVideo(${idx})" aria-label="Ver video ${idx + 1}" title="Video ${idx + 1} de ${entrevistasOVG.length}"
             class="h-2 rounded-full transition-all duration-300 ${
               idx === videoActual
-                ? 'w-7 bg-red-600 shadow-sm'
+                ? 'w-6 bg-red-600 shadow-sm'
                 : 'w-2 bg-gray-600 hover:bg-gray-400'
             }">
           </button>
