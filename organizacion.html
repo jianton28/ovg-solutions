@@ -287,28 +287,30 @@
     <div id="estructura" class="space-y-10">
 
       <!-- Nivel Directivo: Perfil Académico y Ejecutivo de Omar Valenti González -->
-      <div class="bg-gray-900 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl border border-gray-800 reveal-up">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="bg-gray-900 rounded-3xl p-5 sm:p-10 lg:p-12 text-white shadow-2xl border border-gray-800 reveal-up max-w-full min-w-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
 
-          <!-- Bloque Principal: Resumen Curricular Actualizado -->
-          <div class="lg:col-span-7 space-y-5">
+          <!-- Columna Izquierda: Retrato Ejecutivo Protagonista -->
+          <div class="lg:col-span-5 min-w-0">
+            <div class="w-full h-[360px] sm:h-[420px] lg:h-[440px] xl:h-[460px] rounded-xl lg:rounded-2xl overflow-hidden shadow-xl lg:shadow-2xl border-2 border-white/15 bg-gray-800">
+              <img src="assets/img/omar-valenti-pnud.jpg" alt="Omar Valenti González" class="w-full h-full object-cover object-top scale-[1.03]" />
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Resumen Curricular Actualizado -->
+          <div class="lg:col-span-7 space-y-5 min-w-0">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-700/80 text-white text-xs font-extrabold uppercase tracking-wider border border-red-500">
               <span>Nivel Directivo • Presidencia Ejecutiva</span>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-start gap-5">
-              <div class="w-28 h-36 rounded-2xl overflow-hidden border-2 border-red-700/60 shadow-xl shrink-0 bg-gray-800">
-                <img src="assets/img/omar-valenti.jpg" alt="Omar Valenti González" class="w-full h-full object-cover" />
-              </div>
-              <div>
-                <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Omar Valenti González</h2>
-                <p class="text-green-400 font-bold text-xs sm:text-sm tracking-wide mt-1">
-                  Consultor Gerencial Internacional • Especialista en PyMEs y Organizaciones Institucionales
-                </p>
-                <p class="text-xs text-gray-300 mt-1.5 font-medium">
-                  Presidente Ejecutivo del Grupo • Profesor Agregado UCV • Acreditado ante Banco Mundial, BID y Unión Europea
-                </p>
-              </div>
+            <div>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white break-words">Omar Valenti González</h2>
+              <p class="text-green-400 font-bold text-xs sm:text-sm tracking-wide mt-1.5">
+                Consultor Gerencial Internacional • Especialista en PyMEs y Organizaciones Institucionales
+              </p>
+              <p class="text-xs text-gray-300 mt-1.5 font-medium">
+                Presidente Ejecutivo del Grupo • Profesor Agregado UCV • Acreditado ante Banco Mundial, BID y Unión Europea
+              </p>
             </div>
 
             <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
@@ -328,55 +330,58 @@
             </div>
 
             <div class="flex flex-col sm:flex-row w-full gap-3 pt-1">
-              <a href="https://www.linkedin.com/in/omar-valenti-gonzalez-4135361b" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow transition inline-flex items-center justify-center gap-2">
+              <a href="https://www.linkedin.com/in/omar-valenti-gonzalez-4135361b" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow transition inline-flex items-center justify-center gap-2 btn-press">
                 <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                 <span>Abrir Perfil Profesional en LinkedIn</span>
               </a>
-              <a href="servicios-contacto.html#presupuesto" class="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-gray-100 text-gray-900 text-xs font-bold shadow transition inline-flex items-center justify-center">
+              <a href="servicios-contacto.html#presupuesto" class="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-gray-100 text-gray-900 text-xs font-bold shadow transition inline-flex items-center justify-center btn-press">
                 Solicitar Consulta
               </a>
             </div>
           </div>
 
-          <!-- Columna Lateral: Grados Académicos y Credenciales -->
-          <div class="lg:col-span-5 bg-gray-800/80 border border-gray-700 rounded-2xl p-6 space-y-4">
-            <h3 class="text-xs font-bold text-green-400 uppercase tracking-widest border-b border-gray-700 pb-2">
+        </div>
+
+        <!-- Bloque Inferior: Grados Académicos y Credenciales (3 Columnas) -->
+        <div class="mt-10 pt-8 border-t border-gray-800 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-xs font-bold text-green-400 uppercase tracking-widest">
               Grados Académicos y Credenciales
             </h3>
-
-            <ul class="space-y-3 text-xs sm:text-sm">
-              <li class="p-3.5 rounded-xl bg-gray-900/70 border border-gray-700/80">
-                <p class="font-bold text-white">PhD en Creación de Empresas y PyMEs</p>
-                <p class="text-gray-300 mt-0.5 text-xs"><em>Universidad Autónoma de Barcelona (España) / Durham University Business School (Inglaterra), 1992.</em></p>
-              </li>
-
-              <li class="p-3.5 rounded-xl bg-gray-900/70 border border-gray-700/80">
-                <p class="font-bold text-white">MBA en Administración de Negocios Internacionales</p>
-                <p class="text-gray-300 mt-0.5 text-xs"><em>Schiller International University (Londres y París), 1982.</em></p>
-              </li>
-
-              <li class="p-3.5 rounded-xl bg-gray-900/70 border border-gray-700/80">
-                <p class="font-bold text-white">Chartered Graduate Institute of Personnel Development (CGIPD)</p>
-                <p class="text-gray-300 mt-0.5 text-xs"><em>Acreditación Internacional en Gerencia y Dirección de Personal (Reino Unido).</em></p>
-              </li>
-
-              <li class="p-3.5 rounded-xl bg-gray-900/70 border border-gray-700/80">
-                <p class="font-bold text-white">Chartered Associate Institute of Management (CAMI)</p>
-                <p class="text-gray-300 mt-0.5 text-xs"><em>Membresía y Credencial Internacional en Gerencia (Reino Unido).</em></p>
-              </li>
-
-              <li class="p-3.5 rounded-xl bg-gray-900/70 border border-gray-700/80">
-                <p class="font-bold text-white">Postgrado en Gerencia de Recursos Humanos (DHRM)</p>
-                <p class="text-gray-300 mt-0.5 text-xs"><em>Sheffield Hallam University (Inglaterra), 1980.</em></p>
-              </li>
-
-              <li class="p-3.5 rounded-xl bg-gray-900/70 border border-gray-700/80">
-                <p class="font-bold text-white">Licenciatura en Relaciones Industriales</p>
-                <p class="text-gray-300 mt-0.5 text-xs"><em>Universidad de Carabobo (Valencia, Venezuela), 1978.</em></p>
-              </li>
-            </ul>
+            <span class="text-[11px] text-gray-400 font-medium">Formación Universitaria y Acreditaciones Internacionales</span>
           </div>
 
+          <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm reveal-stagger">
+            <li class="p-4 rounded-2xl bg-gray-800/75 border border-gray-700/80 hover:border-red-500/50 transition reveal-up">
+              <p class="font-bold text-white">PhD en Creación de Empresas y PyMEs</p>
+              <p class="text-gray-300 mt-1 text-xs leading-relaxed"><em>Universidad Autónoma de Barcelona (España) / Durham University Business School (Inglaterra), 1992.</em></p>
+            </li>
+
+            <li class="p-4 rounded-2xl bg-gray-800/75 border border-gray-700/80 hover:border-green-500/50 transition reveal-up">
+              <p class="font-bold text-white">MBA en Administración de Negocios Internacionales</p>
+              <p class="text-gray-300 mt-1 text-xs leading-relaxed"><em>Schiller International University (Londres y París), 1982.</em></p>
+            </li>
+
+            <li class="p-4 rounded-2xl bg-gray-800/75 border border-gray-700/80 hover:border-red-500/50 transition reveal-up">
+              <p class="font-bold text-white">Chartered Graduate Institute of Personnel Development (CGIPD)</p>
+              <p class="text-gray-300 mt-1 text-xs leading-relaxed"><em>Acreditación Internacional en Gerencia y Dirección de Personal (Reino Unido).</em></p>
+            </li>
+
+            <li class="p-4 rounded-2xl bg-gray-800/75 border border-gray-700/80 hover:border-green-500/50 transition reveal-up">
+              <p class="font-bold text-white">Chartered Associate Institute of Management (CAMI)</p>
+              <p class="text-gray-300 mt-1 text-xs leading-relaxed"><em>Membresía y Credencial Internacional en Gerencia (Reino Unido).</em></p>
+            </li>
+
+            <li class="p-4 rounded-2xl bg-gray-800/75 border border-gray-700/80 hover:border-red-500/50 transition reveal-up">
+              <p class="font-bold text-white">Postgrado en Gerencia de Recursos Humanos (DHRM)</p>
+              <p class="text-gray-300 mt-1 text-xs leading-relaxed"><em>Sheffield Hallam University (Inglaterra), 1980.</em></p>
+            </li>
+
+            <li class="p-4 rounded-2xl bg-gray-800/75 border border-gray-700/80 hover:border-green-500/50 transition reveal-up">
+              <p class="font-bold text-white">Licenciatura en Relaciones Industriales</p>
+              <p class="text-gray-300 mt-1 text-xs leading-relaxed"><em>Universidad de Carabobo (Valencia, Venezuela), 1978.</em></p>
+            </li>
+          </ul>
         </div>
       </div>
 
