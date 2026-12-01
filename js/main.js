@@ -238,6 +238,8 @@ let videoActual = 0;
 
 // Inicialización del DOM
 document.addEventListener("DOMContentLoaded", () => {
+  iniciarBarraProgresoYNavbar();
+  iniciarScrollReveal();
   iniciarMenuMovil();
   iniciarCarruselVideos();
   iniciarContadores();
@@ -249,6 +251,77 @@ document.addEventListener("DOMContentLoaded", () => {
   iniciarFormularioPresupuesto();
   iniciarBoletin();
 });
+
+// Barra de progreso de lectura (0%-100%) y Navbar adaptativa (> 40px)
+function iniciarBarraProgresoYNavbar() {
+  const progressBar = document.getElementById("scroll-progress");
+  const header = document.getElementById("main-header");
+  const headerInner = document.getElementById("header-inner");
+
+  function actualizarScroll() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const porcentaje = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+    if (progressBar) {
+      progressBar.style.width = `${porcentaje}%`;
+    }
+
+    if (header) {
+      if (scrollTop > 40) {
+        header.classList.add("navbar-scrolled");
+        if (headerInner) {
+          headerInner.classList.remove("h-16", "sm:h-20");
+          headerInner.classList.add("h-14", "sm:h-16");
+        }
+      } else {
+        header.classList.remove("navbar-scrolled");
+        if (headerInner) {
+          headerInner.classList.remove("h-14", "sm:h-16");
+          headerInner.classList.add("h-16", "sm:h-20");
+        }
+      }
+    }
+  }
+
+  window.addEventListener("scroll", actualizarScroll, { passive: true });
+  actualizarScroll();
+}
+
+// Sistema Scroll-Reveal con IntersectionObserver y efecto cascada (.reveal-stagger)
+function iniciarScrollReveal() {
+  const staggerContainers = document.querySelectorAll(".reveal-stagger");
+  staggerContainers.forEach((container) => {
+    const items = container.querySelectorAll(".reveal-up, .reveal-scale");
+    items.forEach((el, idx) => {
+      const delayMs = Math.min(idx * 70, 350);
+      el.style.transitionDelay = `${delayMs}ms`;
+    });
+  });
+
+  const targets = document.querySelectorAll(".reveal-up, .reveal-scale");
+  if (!targets.length) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}
 
 // Menú Móvil con accesibilidad y cierre al click exterior
 function iniciarMenuMovil() {
@@ -389,9 +462,21 @@ function iniciarSliderValores() {
   nextBtn.addEventListener("click", () => {
     slider.scrollBy({ left: paso, behavior: "smooth" });
   });
+
+  // Retroalimentación visual inmediata al tocar o seleccionar una tarjeta
+  const cards = slider.querySelectorAll(":scope > div");
+  cards.forEach((card) => {
+    card.addEventListener("click", () => {
+      cards.forEach((c) => c.classList.remove("ring-2", "ring-red-500", "border-red-500", "bg-gray-800"));
+      card.classList.add("ring-2", "ring-red-500", "border-red-500", "bg-gray-800");
+      card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    });
+  });
 }
 
-// Renderizado de Línea de Tiempo Horizontal Interactiva (organizacion.html)
+// Renderizado de Línea de Tiempo Responsiva:
+// - Móvil (< 768px): Vertical a la izquierda (col-span-5) + Explicación sticky a la derecha (col-span-7)
+// - Escritorio (md+): Horizontal superior + Panel de detalle inferior
 function renderizarTimeline() {
   const container = document.getElementById("timeline-container");
   if (!container) return;
@@ -407,55 +492,105 @@ function renderizarTimeline() {
   ];
 
   container.innerHTML = `
-    <!-- Barra Superior Deslizable con Línea Bicromática -->
-    <div class="relative overflow-x-auto pb-4 slider-scroll-light">
-      <div class="relative min-w-[760px] px-4 pt-3 pb-2">
-        <!-- Línea Conectora Horizontal Bicromática -->
-        <div class="absolute top-7 left-10 right-10 h-1 rounded-full bg-gradient-to-r from-red-700 via-gray-300 to-green-700"></div>
+    <!-- VISTA MÓVIL (< 768px): Cuadrícula 2 Columnas (Línea Vertical + Panel al Lado) -->
+    <div class="grid grid-cols-12 gap-3 items-start md:hidden w-full max-w-full">
+      <!-- Columna Izquierda: Línea de Tiempo Vertical -->
+      <div class="col-span-5 relative pl-2 min-w-0">
+        <!-- Línea Conectora Vertical Continua -->
+        <div class="absolute top-3 bottom-3 left-5 w-1 rounded-full bg-gradient-to-b from-red-700 via-gray-300 to-green-700"></div>
 
-        <div class="relative z-10 grid grid-cols-7 gap-2">
+        <div class="relative z-10 space-y-3">
           ${hitosTrayectoria.map((hito, index) => `
             <button type="button"
-              class="timeline-node group flex flex-col items-center text-center focus:outline-none cursor-pointer px-1"
+              class="timeline-node-mobile w-full flex items-start gap-2.5 text-left focus:outline-none py-1.5"
               data-index="${index}"
               aria-pressed="${index === 0 ? 'true' : 'false'}">
-              <span class="timeline-dot w-8 h-8 rounded-full flex items-center justify-center border-4 transition-all duration-200 shadow-sm ${
+              <span class="timeline-dot-m shrink-0 mt-0.5 w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all duration-200 shadow-sm ${
                 index === 0
-                  ? 'bg-red-700 border-red-200 scale-110 ring-4 ring-red-100'
-                  : 'bg-white border-gray-300 group-hover:border-red-600'
+                  ? 'bg-red-700 border-red-200 ring-2 ring-red-100'
+                  : 'bg-white border-gray-300'
               }">
-                <span class="timeline-dot-inner w-2 h-2 rounded-full ${
-                  index === 0 ? 'bg-white' : 'bg-gray-400 group-hover:bg-red-700'
+                <span class="timeline-dot-inner-m w-2 h-2 rounded-full ${
+                  index === 0 ? 'bg-white' : 'bg-gray-400'
                 }"></span>
               </span>
-              <span class="timeline-period mt-2.5 text-[11px] font-extrabold tracking-wide uppercase transition-colors ${
-                index === 0 ? 'text-red-700' : 'text-gray-600 group-hover:text-red-700'
-              }">
-                ${hito.periodo}
-              </span>
-              <span class="mt-0.5 text-[11px] font-semibold text-gray-800 leading-tight line-clamp-2">
-                ${titulosCortos[index] || hito.titulo}
+              <span class="min-w-0">
+                <span class="timeline-period-m block text-[11px] font-extrabold uppercase leading-tight ${
+                  index === 0 ? 'text-red-700' : 'text-gray-600'
+                }">
+                  ${hito.periodo}
+                </span>
+                <span class="block text-[11px] font-semibold text-gray-800 leading-snug break-words mt-0.5">
+                  ${titulosCortos[index] || hito.titulo}
+                </span>
               </span>
             </button>
           `).join("")}
         </div>
       </div>
+
+      <!-- Columna Derecha: Panel de Explicación Sticky -->
+      <div class="col-span-7 sticky top-24 min-w-0">
+        <div id="timeline-detail-mobile" class="p-4 rounded-2xl bg-gray-900 text-white border border-gray-800 shadow-xl fade-in break-words">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
     </div>
 
-    <!-- Panel de Detalle Inferior -->
-    <div id="timeline-detail" class="mt-6 p-6 sm:p-8 rounded-2xl bg-gray-900 text-white border border-gray-800 shadow-xl fade-in">
-      <!-- Renderizado dinámico -->
+    <!-- VISTA ESCRITORIO (md+): Barra Horizontal Superior + Panel de Detalle Inferior -->
+    <div class="hidden md:block">
+      <div class="relative overflow-x-auto pb-4 slider-scroll-light">
+        <div class="relative min-w-[760px] px-4 pt-3 pb-2">
+          <!-- Línea Conectora Horizontal Bicromática -->
+          <div class="absolute top-7 left-10 right-10 h-1 rounded-full bg-gradient-to-r from-red-700 via-gray-300 to-green-700"></div>
+
+          <div class="relative z-10 grid grid-cols-7 gap-2">
+            ${hitosTrayectoria.map((hito, index) => `
+              <button type="button"
+                class="timeline-node group flex flex-col items-center text-center focus:outline-none cursor-pointer px-1"
+                data-index="${index}"
+                aria-pressed="${index === 0 ? 'true' : 'false'}">
+                <span class="timeline-dot w-8 h-8 rounded-full flex items-center justify-center border-4 transition-all duration-200 shadow-sm ${
+                  index === 0
+                    ? 'bg-red-700 border-red-200 scale-110 ring-4 ring-red-100'
+                    : 'bg-white border-gray-300 group-hover:border-red-600'
+                }">
+                  <span class="timeline-dot-inner w-2 h-2 rounded-full ${
+                    index === 0 ? 'bg-white' : 'bg-gray-400 group-hover:bg-red-700'
+                  }"></span>
+                </span>
+                <span class="timeline-period mt-2.5 text-[11px] font-extrabold tracking-wide uppercase transition-colors ${
+                  index === 0 ? 'text-red-700' : 'text-gray-600 group-hover:text-red-700'
+                }">
+                  ${hito.periodo}
+                </span>
+                <span class="mt-0.5 text-[11px] font-semibold text-gray-800 leading-tight line-clamp-2">
+                  ${titulosCortos[index] || hito.titulo}
+                </span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel de Detalle Inferior Desktop -->
+      <div id="timeline-detail" class="mt-6 p-6 sm:p-8 rounded-2xl bg-gray-900 text-white border border-gray-800 shadow-xl fade-in">
+        <!-- Renderizado dinámico -->
+      </div>
     </div>
   `;
 
-  const detailEl = document.getElementById("timeline-detail");
-  const nodes = container.querySelectorAll(".timeline-node");
+  const detailDesktop = document.getElementById("timeline-detail");
+  const detailMobile = document.getElementById("timeline-detail-mobile");
+  const desktopNodes = container.querySelectorAll(".timeline-node");
+  const mobileNodes = container.querySelectorAll(".timeline-node-mobile");
 
   function seleccionarHito(idx) {
     const hito = hitosTrayectoria[idx];
-    if (!hito || !detailEl) return;
+    if (!hito) return;
 
-    nodes.forEach((node, i) => {
+    // Actualizar nodos desktop
+    desktopNodes.forEach((node, i) => {
       const activo = i === idx;
       const dot = node.querySelector(".timeline-dot");
       const dotInner = node.querySelector(".timeline-dot-inner");
@@ -481,27 +616,73 @@ function renderizarTimeline() {
       }
     });
 
-    detailEl.classList.remove("fade-in");
-    void detailEl.offsetWidth;
-    detailEl.classList.add("fade-in");
+    // Actualizar nodos móvil
+    mobileNodes.forEach((node, i) => {
+      const activo = i === idx;
+      const dot = node.querySelector(".timeline-dot-m");
+      const dotInner = node.querySelector(".timeline-dot-inner-m");
+      const period = node.querySelector(".timeline-period-m");
+      node.setAttribute("aria-pressed", activo ? "true" : "false");
 
-    detailEl.innerHTML = `
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-800">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${
-            idx % 2 === 0 ? 'bg-red-700/30 text-red-300 border border-red-600/40' : 'bg-green-700/30 text-green-300 border border-green-600/40'
-          }">
-            ${hito.periodo}
-          </span>
-          <h4 class="text-lg sm:text-xl font-black text-white mt-2">${hito.titulo}</h4>
+      if (dot) {
+        dot.className = `timeline-dot-m shrink-0 mt-0.5 w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all duration-200 shadow-sm ${
+          activo
+            ? (i % 2 === 0 ? 'bg-red-700 border-red-200 ring-2 ring-red-100' : 'bg-green-700 border-green-200 ring-2 ring-green-100')
+            : 'bg-white border-gray-300'
+        }`;
+      }
+      if (dotInner) {
+        dotInner.className = `timeline-dot-inner-m w-2 h-2 rounded-full ${
+          activo ? 'bg-white' : 'bg-gray-400'
+        }`;
+      }
+      if (period) {
+        period.className = `timeline-period-m block text-[11px] font-extrabold uppercase leading-tight ${
+          activo ? (i % 2 === 0 ? 'text-red-700' : 'text-green-700') : 'text-gray-600'
+        }`;
+      }
+    });
+
+    // Actualizar panel desktop
+    if (detailDesktop) {
+      detailDesktop.classList.remove("fade-in");
+      void detailDesktop.offsetWidth;
+      detailDesktop.classList.add("fade-in");
+      detailDesktop.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-800">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${
+              idx % 2 === 0 ? 'bg-red-700/30 text-red-300 border border-red-600/40' : 'bg-green-700/30 text-green-300 border border-green-600/40'
+            }">
+              ${hito.periodo}
+            </span>
+            <h4 class="text-lg sm:text-xl font-black text-white mt-2">${hito.titulo}</h4>
+          </div>
+          <span class="text-xs font-semibold text-green-400 shrink-0">${hito.instituciones}</span>
         </div>
-        <span class="text-xs font-semibold text-green-400 shrink-0">${hito.instituciones}</span>
-      </div>
-      <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mt-4">${hito.detalle}</p>
-    `;
+        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mt-4">${hito.detalle}</p>
+      `;
+    }
+
+    // Actualizar panel móvil
+    if (detailMobile) {
+      detailMobile.classList.remove("fade-in");
+      void detailMobile.offsetWidth;
+      detailMobile.classList.add("fade-in");
+      detailMobile.innerHTML = `
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
+          idx % 2 === 0 ? 'bg-red-700/30 text-red-300 border border-red-600/40' : 'bg-green-700/30 text-green-300 border border-green-600/40'
+        }">
+          ${hito.periodo}
+        </span>
+        <h4 class="text-sm font-black text-white mt-2 leading-snug break-words">${hito.titulo}</h4>
+        <p class="text-[11px] font-semibold text-green-400 mt-1 break-words">${hito.instituciones}</p>
+        <p class="text-xs text-gray-300 leading-relaxed mt-2.5 break-words">${hito.detalle}</p>
+      `;
+    }
   }
 
-  nodes.forEach((node) => {
+  desktopNodes.forEach((node) => {
     const idx = parseInt(node.getAttribute("data-index"), 10);
     node.addEventListener("click", () => {
       seleccionarHito(idx);
@@ -509,6 +690,11 @@ function renderizarTimeline() {
     });
     node.addEventListener("mouseenter", () => seleccionarHito(idx));
     node.addEventListener("focus", () => seleccionarHito(idx));
+  });
+
+  mobileNodes.forEach((node) => {
+    const idx = parseInt(node.getAttribute("data-index"), 10);
+    node.addEventListener("click", () => seleccionarHito(idx));
   });
 
   seleccionarHito(0);

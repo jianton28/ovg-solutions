@@ -49,9 +49,9 @@
   <!-- ==========================================
        BARRA DE NAVEGACIÓN (GLASSMORPHISM)
   =========================================== -->
-  <header class="navbar-glass sticky top-0 z-50 transition-all duration-200">
+  <header id="main-header" class="navbar-glass sticky top-0 z-50 transition-all duration-200 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16 sm:h-20 gap-2">
+      <div id="header-inner" class="flex justify-between items-center h-16 sm:h-20 gap-2 transition-all duration-200">
 
         <!-- Logotipo Oficial OVG Solutions -->
         <a href="index.html" class="flex items-center group py-1 min-w-0" aria-label="Inicio - OVG Solutions">
@@ -83,10 +83,11 @@
       <a href="index.html" class="flex items-center min-h-[48px] px-4 py-3.5 rounded-xl text-gray-700 hover:bg-gray-50 font-medium text-base">Inicio</a>
       <a href="organizacion.html" class="flex items-center min-h-[48px] px-4 py-3.5 rounded-xl bg-red-50 text-red-700 font-bold text-base">Nuestra Organización</a>
       <a href="servicios-contacto.html" class="flex items-center min-h-[48px] px-4 py-3.5 rounded-xl text-gray-700 hover:bg-gray-50 font-medium text-base">Servicios y Contacto</a>
-      <a href="servicios-contacto.html#presupuesto" class="flex items-center justify-center min-h-[48px] mt-3 px-4 py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-base shadow">
+      <a href="servicios-contacto.html#presupuesto" class="flex items-center justify-center min-h-[48px] mt-3 px-4 py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-base shadow btn-press">
         Solicitar Presupuesto
       </a>
     </div>
+    <div id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <!-- ==========================================
@@ -109,13 +110,14 @@
   </section>
 
   <!-- ==========================================
-       1. NUESTRA ORGANIZACIÓN E HISTORIA
+       CONTENIDO PRINCIPAL (CON CONTENCIÓN MÓVIL)
   =========================================== -->
-  <section class="py-14 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+  <main class="w-full max-w-full overflow-x-hidden">
+  <section class="py-10 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
 
-    <div class="bg-white rounded-3xl p-5 sm:p-10 border border-gray-200 shadow-sm">
+    <div class="bg-white rounded-3xl p-5 sm:p-10 border border-gray-200 shadow-sm max-w-full reveal-up">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-8 space-y-4">
+        <div class="lg:col-span-8 space-y-4 min-w-0">
           <span class="inline-block px-3 py-1 rounded-full bg-red-50 text-red-700 text-xs font-bold uppercase tracking-wider border border-red-200">
             Origen y Evolución Institucional
           </span>
@@ -160,9 +162,9 @@
          2. MISIÓN, VISIÓN Y LOS 10 VALORES CORPORATIVOS
     =========================================== -->
     <div class="space-y-10">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal-stagger">
 
-        <div class="bg-white p-5 sm:p-8 rounded-3xl border border-gray-200 shadow-sm card-hover">
+        <div class="bg-white p-5 sm:p-8 rounded-3xl border border-gray-200 shadow-sm card-hover card-hover-red reveal-up">
           <div class="flex items-center gap-2.5 mb-3">
             <span class="w-3 h-3 rounded-full bg-red-700"></span>
             <span class="text-xs font-bold uppercase text-red-700 tracking-wider">Propósito Organizacional</span>
@@ -173,7 +175,7 @@
           </p>
         </div>
 
-        <div class="bg-white p-5 sm:p-8 rounded-3xl border border-gray-200 shadow-sm card-hover">
+        <div class="bg-white p-5 sm:p-8 rounded-3xl border border-gray-200 shadow-sm card-hover card-hover-green reveal-up">
           <div class="flex items-center gap-2.5 mb-3">
             <span class="w-3 h-3 rounded-full bg-green-700"></span>
             <span class="text-xs font-bold uppercase text-green-700 tracking-wider">Horizonte Estratégico</span>
@@ -187,7 +189,7 @@
       </div>
 
       <!-- Los 10 Valores Oficiales (Slider Horizontal Compacto) -->
-      <div class="bg-gray-900 text-white p-5 sm:p-10 rounded-3xl border border-gray-800 shadow-2xl">
+      <div class="bg-gray-900 text-white p-5 sm:p-10 rounded-3xl border border-gray-800 shadow-2xl reveal-scale">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
           <div>
             <span class="inline-block px-3 py-1 rounded-full bg-red-700/80 text-white text-xs font-bold uppercase tracking-widest border border-red-500 mb-2">
@@ -285,7 +287,7 @@
     <div id="estructura" class="space-y-10">
 
       <!-- Nivel Directivo: Perfil Académico y Ejecutivo de Omar Valenti González -->
-      <div class="bg-gray-900 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl border border-gray-800">
+      <div class="bg-gray-900 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl border border-gray-800 reveal-up">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           <!-- Bloque Principal: Resumen Curricular Actualizado -->
@@ -325,12 +327,12 @@
               </blockquote>
             </div>
 
-            <div class="flex flex-wrap gap-3 pt-1">
-              <a href="https://www.linkedin.com/in/omar-valenti-gonzalez-4135361b" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow transition inline-flex items-center gap-2">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            <div class="flex flex-col sm:flex-row w-full gap-3 pt-1">
+              <a href="https://www.linkedin.com/in/omar-valenti-gonzalez-4135361b" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow transition inline-flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                 <span>Abrir Perfil Profesional en LinkedIn</span>
               </a>
-              <a href="servicios-contacto.html#presupuesto" class="px-5 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-900 text-xs font-bold shadow transition">
+              <a href="servicios-contacto.html#presupuesto" class="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-gray-100 text-gray-900 text-xs font-bold shadow transition inline-flex items-center justify-center">
                 Solicitar Consulta
               </a>
             </div>
@@ -379,8 +381,8 @@
       </div>
 
       <!-- Organigrama del Grupo -->
-      <div class="bg-white p-5 sm:p-10 rounded-3xl border border-gray-200 shadow-sm">
-        <div class="text-center max-w-3xl mx-auto mb-10">
+      <div class="bg-white p-5 sm:p-10 rounded-3xl border border-gray-200 shadow-sm max-w-full min-w-0">
+        <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
           <span class="text-xs font-bold uppercase text-green-700 tracking-wider">Estructura de la Empresa</span>
           <h3 class="text-2xl sm:text-3xl font-black text-gray-900 mt-1 break-words">Organigrama del Grupo</h3>
           <p class="text-xs sm:text-sm text-gray-600 mt-2">
@@ -388,28 +390,28 @@
           </p>
         </div>
 
-        <div class="space-y-6 max-w-5xl mx-auto">
+        <div class="space-y-4 md:space-y-6 max-w-5xl mx-auto w-full min-w-0">
           <!-- Nivel Directivo -->
-          <div class="flex justify-center">
-            <div class="w-full max-w-xl p-5 rounded-2xl bg-gray-900 text-white text-center shadow-lg border border-gray-800">
+          <div class="flex justify-center w-full min-w-0">
+            <div class="w-full max-w-xl p-5 rounded-2xl bg-gray-900 text-white text-center shadow-lg border border-gray-800 min-w-0">
               <p class="text-[11px] font-bold tracking-wider uppercase text-red-400">Nivel Directivo</p>
-              <h4 class="text-base font-black mt-0.5">Dr. Omar Valenti González</h4>
-              <p class="text-xs text-green-400 font-semibold mt-0.5">PhD, MBA, DHRM, GCIPD, ACMI, Lic. RI — Presidente Ejecutivo del Grupo</p>
+              <h4 class="text-base font-black mt-0.5 break-words">Dr. Omar Valenti González</h4>
+              <p class="text-xs text-green-400 font-semibold mt-0.5 break-words">PhD, MBA, DHRM, GCIPD, ACMI, Lic. RI — Presidente Ejecutivo del Grupo</p>
             </div>
           </div>
 
           <div class="w-0.5 h-6 bg-gray-300 mx-auto"></div>
 
           <!-- Órganos de Respaldo -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
-            <div class="p-5 rounded-2xl bg-red-50 border border-red-200 text-center">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-3xl mx-auto min-w-0">
+            <div class="p-5 rounded-2xl bg-red-50 border border-red-200 text-center min-w-0">
               <p class="text-[11px] font-bold tracking-wider uppercase text-red-700">Asesoría Especializada</p>
-              <h4 class="text-sm font-extrabold text-gray-900 mt-1">Comité de Expertos Asociados</h4>
+              <h4 class="text-sm font-extrabold text-gray-900 mt-1 break-words">Comité de Expertos Asociados</h4>
               <p class="text-xs text-gray-600 mt-1">Soporte estratégico multidisciplinario para proyectos complejos de alcance nacional e internacional.</p>
             </div>
-            <div class="p-5 rounded-2xl bg-green-50 border border-green-200 text-center">
+            <div class="p-5 rounded-2xl bg-green-50 border border-green-200 text-center min-w-0">
               <p class="text-[11px] font-bold tracking-wider uppercase text-green-800">Capacidad Ejecutiva</p>
-              <h4 class="text-sm font-extrabold text-gray-900 mt-1">Grupo Multidisciplinario de Talento Humano Asociado</h4>
+              <h4 class="text-sm font-extrabold text-gray-900 mt-1 break-words">Grupo Multidisciplinario de Talento Humano Asociado</h4>
               <p class="text-xs text-gray-600 mt-1">Profesionales y ejecutivos con formación de maestría y doctorado asignados según la magnitud de cada proyecto.</p>
             </div>
           </div>
@@ -417,8 +419,8 @@
           <div class="w-0.5 h-6 bg-gray-300 mx-auto"></div>
 
           <!-- Nivel Operativo: Las 3 Ramas -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-6 rounded-2xl bg-white border-2 border-red-600 shadow-sm text-center card-hover">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 w-full min-w-0 reveal-stagger">
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border-2 border-red-600 shadow-sm text-center card-hover card-hover-red min-w-0 reveal-up">
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 text-[11px] font-bold uppercase mb-2">Rama 01</span>
               <h5 class="text-base font-black text-gray-900">OVG Solutions</h5>
               <p class="text-xs font-semibold text-red-700 mt-1">Negocios Internacionales</p>
@@ -427,7 +429,7 @@
               </p>
             </div>
 
-            <div class="p-6 rounded-2xl bg-white border-2 border-green-700 shadow-sm text-center card-hover">
+            <div class="p-5 sm:p-6 rounded-2xl bg-white border-2 border-green-700 shadow-sm text-center card-hover card-hover-green min-w-0 reveal-up">
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-green-50 text-green-800 text-[11px] font-bold uppercase mb-2">Rama 02</span>
               <h5 class="text-base font-black text-gray-900">METODOGER Consultoría</h5>
               <p class="text-xs font-semibold text-green-700 mt-1">Desarrollo de Empresas</p>
@@ -436,7 +438,7 @@
               </p>
             </div>
 
-            <div class="p-6 rounded-2xl bg-gray-50 border-2 border-gray-300 shadow-sm text-center card-hover">
+            <div class="p-5 sm:p-6 rounded-2xl bg-gray-50 border-2 border-gray-300 shadow-sm text-center card-hover min-w-0 reveal-up">
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-200 text-gray-800 text-[11px] font-bold uppercase mb-2">Rama 03</span>
               <h5 class="text-base font-black text-gray-900">CEDIE, A.C. (ONG / NGO)</h5>
               <p class="text-xs font-semibold text-gray-700 mt-1">Iniciativa Empresarial Sustentable</p>
@@ -450,48 +452,48 @@
     </div>
 
     <!-- ==========================================
-         4. DESARROLLO POR PERIODOS, ETAPAS Y EVENTOS RELEVANTES (HORIZONTAL INTERACTIVA)
+         4. DESARROLLO POR PERIODOS, ETAPAS Y EVENTOS RELEVANTES
     =========================================== -->
-    <div class="bg-white p-6 sm:p-10 rounded-3xl border border-gray-200 shadow-sm">
+    <div class="bg-white p-5 sm:p-10 rounded-3xl border border-gray-200 shadow-sm max-w-full min-w-0">
       <div class="text-center max-w-3xl mx-auto mb-8">
         <span class="text-xs font-bold uppercase text-red-700 tracking-wider">Trayectoria Institucional</span>
-        <h3 class="text-2xl sm:text-3xl font-black text-gray-900 mt-1">Desarrollo de Nuestra Organización por Periodos, Etapas y Eventos Relevantes</h3>
+        <h3 class="text-2xl sm:text-3xl font-black text-gray-900 mt-1 break-words">Desarrollo de Nuestra Organización por Periodos, Etapas y Eventos Relevantes</h3>
         <p class="text-xs sm:text-sm text-gray-600 mt-2">
-          Seleccione o pase el cursor sobre cualquier periodo en la barra cronológica para explorar cada etapa institucional.
+          Seleccione o toque cualquier periodo para explorar el detalle de cada etapa institucional.
         </p>
       </div>
 
       <!-- Contenedor Dinámico Renderizado por JavaScript -->
-      <div id="timeline-container" class="max-w-5xl mx-auto"></div>
+      <div id="timeline-container" class="max-w-5xl mx-auto w-full min-w-0"></div>
     </div>
 
     <!-- ==========================================
          5. CONEXIONES DE CONOCIMIENTOS Y COOPERACIÓN EMPRESARIAL
     =========================================== -->
-    <div>
-      <div class="text-center max-w-3xl mx-auto mb-8">
+    <div class="max-w-full min-w-0">
+      <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
         <span class="text-xs font-bold uppercase text-green-700 tracking-wider">Alcance Internacional</span>
-        <h3 class="text-2xl sm:text-3xl font-black text-gray-900 mt-1">Conexiones de Conocimientos y Cooperación Empresarial</h3>
+        <h3 class="text-2xl sm:text-3xl font-black text-gray-900 mt-1 break-words">Conexiones de Conocimientos y Cooperación Empresarial</h3>
         <p class="text-xs sm:text-sm text-gray-600 mt-2">
           Intercambio académico, transferencia de buenas prácticas y cooperación institucional con cámaras binacionales, embajadas acreditadas, universidades, centros especializados y alianzas estratégicas en las principales regiones del mundo.
         </p>
       </div>
 
-      <!-- Etiquetas de Regiones -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-8" role="tablist">
-        <button class="alianza-tab px-4 py-2 rounded-xl text-xs font-bold bg-red-700 text-white shadow-sm transition" data-region="todas">
+      <!-- Etiquetas de Regiones (Carrusel Táctil Horizontal en Móvil) -->
+      <div class="flex overflow-x-auto sm:flex-wrap sm:justify-center gap-2 pb-2 mb-6 sm:mb-8 max-w-full scrollbar-none" role="tablist">
+        <button class="alianza-tab shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-red-700 text-white shadow-sm transition" data-region="todas">
           Todas las Regiones
         </button>
-        <button class="alianza-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition" data-region="europa">
+        <button class="alianza-tab shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition" data-region="europa">
           Reino Unido y Unión Europea
         </button>
-        <button class="alianza-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition" data-region="norteamerica">
+        <button class="alianza-tab shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition" data-region="norteamerica">
           Estados Unidos
         </button>
-        <button class="alianza-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition" data-region="asia-oceania">
+        <button class="alianza-tab shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition" data-region="asia-oceania">
           Asia y Oceanía
         </button>
-        <button class="alianza-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition" data-region="latinoamerica">
+        <button class="alianza-tab shrink-0 min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition" data-region="latinoamerica">
           Latinoamérica y Centroamérica
         </button>
       </div>
@@ -539,6 +541,25 @@
       </div>
     </div>
 
+  </section>
+  </main>
+
+  <!-- ==========================================
+       SIGUIENTE PASO EN SU RECORRIDO
+  =========================================== -->
+  <section class="bg-gradient-to-r from-gray-100 via-white to-gray-100 border-y border-gray-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-6 reveal-up">
+      <div class="max-w-2xl">
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-green-700">Siguiente Paso en su Recorrido</span>
+        <h3 class="text-xl sm:text-2xl font-black text-gray-900 mt-1">Descubra nuestro portafolio especializado y solicite su propuesta a medida</h3>
+        <p class="text-sm text-gray-600 mt-1">Negocios internacionales, empresa familiar (familygrama y protocolo), desarrollo PyME y canales directos de atención.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0 w-full lg:w-auto">
+        <a href="servicios-contacto.html" class="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-sm font-bold shadow-md transition inline-flex items-center justify-center gap-2 btn-press">
+          <span>Conocer Servicios de Valor Agregado y Solicitar Presupuesto →</span>
+        </a>
+      </div>
+    </div>
   </section>
 
   <!-- ==========================================
@@ -623,6 +644,17 @@
       </div>
     </div>
   </footer>
+
+  <!-- Botón Flotante de Acceso Rápido a WhatsApp (FAB) -->
+  <a href="https://wa.me/584122800650" target="_blank" rel="noopener noreferrer" aria-label="Consulta directa por WhatsApp"
+    class="group fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-green-600 hover:bg-green-700 text-white shadow-xl hover:shadow-2xl flex items-center justify-center transition-all duration-200 btn-press">
+    <span class="hidden md:block absolute right-16 px-3 py-1.5 rounded-lg bg-gray-900 text-white text-xs font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">
+      Consulta directa
+    </span>
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-10-9.969-10zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.641-3.109-1.344-5.141-4.484-5.297-4.688-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.609-.391.813-.391.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.234.219-.313.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
+    </svg>
+  </a>
 
   <!-- Scripts -->
   <script src="js/main.js"></script>
