@@ -107,27 +107,27 @@ const hitosTrayectoria = [
   },
   {
     periodo: "1990 – 1993",
-    titulo: "Doctorado Europeo y Acreditación Multilateral",
+    titulo: "Estudios doctorales en dirección y creación de empresas pymes",
     instituciones: "Reino Unido y España • BID • Banco Mundial • Unión Europea",
-    detalle: "Estudios avanzados de Doctorado Europeo en Creación y Dirección de Empresas (Universidad Autónoma de Barcelona y Durham University Business School), desarrollo de consultoría internacional y acreditación ante organismos multilaterales (BID, Banco Mundial y Unión Europea)."
+    detalle: "Estudios doctorales en dirección y creación de empresas pymes (Universidad Autónoma de Barcelona y Durham University Business School), desarrollo de consultoría internacional y relación con organismos multilaterales (BID, Banco Mundial y Unión Europea)."
   },
   {
     periodo: "1993 – 2000",
-    titulo: "Proyectos de Exportación y Entrenamientos en Japón e India",
+    titulo: "cambio de enfoque • Proyectos diversos y programas de cooperación internacional en Japón e India",
     instituciones: "Centroamérica • Sudamérica • Unión Europea • Japón • India",
-    detalle: "Ejecución de proyectos internacionales de exportación en Centroamérica y Sudamérica con fondos de la Unión Europea, complementados con entrenamientos gerenciales avanzados en desarrollo industrial sustentable y PyMEs en Japón y en gestión del talento humano y empleo en India."
+    detalle: "Reinicio de actividades en Caracas en 1993 con cambio de enfoque y proyectos diversos y programas de cooperación internacional en Japón e India: A- ENTRENAMIENTO AVANZADO GERENCIAL EN DESARROLLO INDUSTRIAL SUSTENTABLE Y PYMES EN KYTAKYUSHU, KYUSHU, JAPON. B- ENTRENAMIENTO GERENCIAL AVANZADO EN RECURSOS HUMANOS, ECONOMIA DEL EMPLEO Y POLITICAS DE EMPRENDIMIENTO, EN NUEVA DELHI, INDIA."
   },
   {
     periodo: "2001 – 2010",
-    titulo: "Cooperación Internacional, BuyUSA.com, CEDIE y Pasantía SBA",
-    instituciones: "Corea del Sur • Embajadas Acreditadas • EE.UU. (SBA) • CEDIE, A.C.",
-    detalle: "Entrenamiento gerencial en Corea del Sur, cooperación comercial con embajadas acreditadas, certificación en el programa BuyUSA.com, creación de CEDIE, A.C. (ONG para el desarrollo empresarial sustentable y el emprendimiento) y pasantía gerencial en EE.UU. junto a la Small Business Administration (SBA)."
+    titulo: "programa de cooperación gerencial en Corea del Sur en agencias de pequeña y mediana empresa",
+    instituciones: "Agencia PyMEs de Corea del Sur • Embajadas acreditadas • CEDIE, A.C. • SBA",
+    detalle: "2001-2010 programa de cooperación gerencial en Corea del Sur en agencias de pequeña y mediana empresa (Agencia PyMEs de Corea del Sur), cooperación diversa con embajadas acreditadas, certificación BuyUSA.com, creación de CEDIE, A.C. y pasantía gerencial en el Small Business Administration (SBA)."
   },
   {
     periodo: "2011 – Actualidad",
-    titulo: "Consolidación del Grupo OVG Solutions",
+    titulo: "Desarrollo del Grupo OVG Solutions",
     instituciones: "OVG Solutions • METODOGER Consultoría • CEDIE, A.C.",
-    detalle: "Consolidación del Grupo OVG Solutions como firma de estrategia de negocios internacionales, consultoría gerencial en empresa familiar y planes de sucesión, desarrollo empresarial PyME y cooperación empresarial transfronteriza."
+    detalle: "Desarrollo del Grupo OVG Solutions en estrategia de negocios internacionales, empresa familiar, desarrollo PyME y cooperación empresarial transfronteriza."
   }
 ];
 
@@ -137,29 +137,22 @@ const conexionesCooperacion = [
     region: "europa",
     titulo: "Reino Unido y Unión Europea",
     paises: "Reino Unido • Unión Europea • España • Bélgica",
-    tipo: "Universidades, Centros Especializados y Cámaras Binacionales",
-    detalle: "Intercambio académico-gerencial y cooperación técnica en investigación aplicada, creación de empresas, desarrollo PyME, proyectos con fondos europeos y vínculos comerciales con cámaras binacionales y embajadas acreditadas."
+    tipo: "Universidades, Centros Especializados y Asociaciones Empresariales",
+    detalle: "Cooperación académica y cooperación empresarial con diferentes enfoques y alianzas con diversas instituciones para diferentes formas de cooperación en investigación aplicada, creación de empresas y desarrollo PyME."
   },
   {
-    region: "norteamerica",
-    titulo: "Estados Unidos",
-    paises: "Estados Unidos",
-    tipo: "Agencias de Fomento PyME, Universidades y Cámaras de Comercio",
-    detalle: "Cooperación institucional derivada de pasantías en agencias de desarrollo para pequeñas empresas (SBA), certificación en programas de promoción comercial (BuyUSA.com) y acompañamiento a empresas en exploración del mercado norteamericano."
-  },
-  {
-    region: "asia-oceania",
-    titulo: "Asia y Oceanía",
+    region: "cooperacion",
+    titulo: "Desarrollo de formas de cooperación empresarial para diferentes objetivos",
     paises: "Japón • India • Corea del Sur • Australia • Nueva Zelanda",
-    tipo: "Centros de Productividad, Institutos de Talento y Alianzas Comerciales",
-    detalle: "Transferencia de buenas prácticas en productividad industrial sustentable, gestión estratégica del recurso humano, políticas de fomento al emprendimiento y exploración de acuerdos de cooperación comercial y tecnológica."
+    tipo: "Modalidades de actividades para desarrollo de apoyo y soporte",
+    detalle: "Transferencia de buenas prácticas en productividad industrial sustentable, gestión estratégica del recurso humano, políticas de fomento al emprendimiento y desarrollo de formas de cooperación empresarial para diferentes objetivos."
   },
   {
     region: "latinoamerica",
     titulo: "Venezuela, Región Andina y Centroamérica",
     paises: "Venezuela • Perú • Guatemala • Centroamérica",
     tipo: "Cámaras Empresariales, Embajadas Acreditadas y Organismos Multilaterales",
-    detalle: "Articulación directa con cámaras binacionales, cámaras de exportadores, embajadas acreditadas, universidades y sectores productivos para misiones comerciales, internacionalización de PyMEs y programas de desarrollo sustentable."
+    detalle: "Articulación directa con cámaras empresariales, cámaras de exportadores, embajadas acreditadas, universidades y sectores productivos para misiones comerciales, internacionalización de PyMEs y programas de desarrollo sustentable."
   }
 ];
 
